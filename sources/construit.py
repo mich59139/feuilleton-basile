@@ -8,8 +8,9 @@ from textes import EPISODES, IMAGES, VIE
 ADRESSE = 'https://mich59139.github.io/feuilleton-basile/'
 ASSO = 'https://www.amisdelhistoiredupaysvizillois.fr/'
 FACEBOOK = 'https://www.facebook.com/profile.php?id=61559903292990'
-NOM = 'Le feuilleton de Basile'
+NOM = 'Le feuilleton de Basile Bonnardon'
 N = '\u00a0'; F = '\u202f'
+LOGO_L, LOGO_H = 560, 267
 
 
 def typo(t):
@@ -66,7 +67,14 @@ def corps(e):
 def meta(e): return e['rang'] + (', ' + e['date'] if e['date'] else '')
 
 
-def page(fichier, titre, description, contenu, onglet='', partage='accueil', alt_partage='', sorte='website', titre_partage=None, appel=True, racine=''):
+MARQUE = '<a class="marque" href="{}index.html">Le feuilleton de <span>Basile Bonnardon</span></a>'
+
+
+def logo(racine=''):
+    return f'<span><img src="{racine}images/logo.webp" width="{LOGO_L}" height="{LOGO_H}" alt="Les Amis de l’Histoire du Pays Vizillois"></span>'
+
+
+def page(fichier, titre, description, contenu, onglet='', partage='accueil', alt_partage='', sorte='website', titre_partage=None, appel=True, racine='', marque=True):
     adresse = ADRESSE + ('' if fichier == 'index.html' else fichier)
     onglets = ''.join(f'<a href="{racine}{f}"{" aria-current=" + chr(34) + "page" + chr(34) if o == onglet else ""}>{t}</a>'
                       for o, f, t in (('episodes', 'index.html', 'Les épisodes'), ('vie', 'sa-vie.html', 'Sa vie'), ('livre', 'le-livre.html', 'Le livre')))
@@ -91,8 +99,8 @@ def page(fichier, titre, description, contenu, onglet='', partage='accueil', alt
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{brut(titre) + (" | " + NOM if titre != NOM else "")}</title>{tete}
-<meta name="theme-color" content="#a9c4e8">
+<title>{brut(titre) + (" | " + NOM if marque else "")}</title>{tete}
+<meta name="theme-color" content="#1d2c50">
 <link rel="icon" href="{racine}icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{racine}icone.png">
 <link rel="preload" href="{racine}polices/bodoni.woff2" as="font" type="font/woff2" crossorigin>
@@ -101,13 +109,12 @@ def page(fichier, titre, description, contenu, onglet='', partage='accueil', alt
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au texte</a>
-<header class="barre"><div class="bande"><a class="marque" href="{racine}index.html">{NOM}</a>
+<header class="barre"><div class="bande"><a class="logo" href="{ASSO}" title="Le site des Amis de l’Histoire du Pays Vizillois">{logo(racine)}</a>{MARQUE.format(racine) if marque else ""}
 <nav aria-label="Rubriques">{onglets}</nav></div></header>
 <main id="contenu">
 {contenu}
 </main>{bandeau}
-<footer><div class="bande"><p>{typo("Un feuilleton des Amis de l'Histoire du Pays Vizillois, d'après <cite>Les mémoires de Basile Bonnardon</cite>.")}</p>
-<ul><li><a href="{ASSO}">Le site de l’association</a></li><li><a href="{FACEBOOK}">La page Facebook</a></li><li><a href="{racine}mentions-legales.html">Mentions légales et crédits</a></li></ul></div></footer>
+<footer><div class="bande"><ul><li><a href="{ASSO}">Le site de l’association</a></li><li><a href="{FACEBOOK}">La page Facebook</a></li><li><a href="{racine}mentions-legales.html">Mentions légales et crédits</a></li></ul></div></footer>
 </body>
 </html>
 '''
@@ -126,8 +133,7 @@ for i, e in enumerate(EPISODES):
     nav += f'<a href="{F_(av)}" rel="prev"><small>{av["rang"]}</small>{typo(av["titre"])}</a>' if av else retour
     nav += f'<a href="{F_(ap)}" rel="next"><small>{ap["rang"]}</small>{typo(ap["titre"])}</a>' if ap else retour
     nav += '</nav>'
-    lien = (f' <a href="{F_(ap)}">Lire l’é{ap["rang"][1:]}</a>' if ap else
-            f' Les nouveaux épisodes sont annoncés sur <a href="{FACEBOOK}">la page Facebook</a> de l’association.')
+    lien = ('' if ap else f' Les nouveaux épisodes sont annoncés sur <a href="{FACEBOOK}">la page Facebook</a> de l’association.')
     contenu = f'''<article>
 <div class="bande tete"><div class="intro"><p class="rang">{typo(meta(e))}</p><h1>{typo(e["titre"])}</h1><p class="chapeau">{typo(e["resume"])}</p>
 <dl><div><dt>Quand</dt><dd>{typo(e["quand"])}</dd></div><div><dt>Où</dt><dd>{typo(e["ou"])}</dd></div><div><dt>Avec</dt><dd>{typo(e["avec_"])}</dd></div></dl></div>
@@ -151,15 +157,14 @@ cartes += f'''
 <li class="avenir" data-lieux=""><strong>À suivre</strong><span>{typo(der["suite"])}</span><a href="{FACEBOOK}">Suivre la page Facebook</a></li>
 '''
 lieux = ''.join(f'<button type="button" aria-pressed="false">{l}</button>' for l in ordre)
-accroche = "Né à Vizille en 1786, Basile Bonnardon fut chirurgien de la Grande Armée puis médecin dans son bourg natal. Voici ses mémoires, épisode par épisode."
+accroche = "Né à Vizille en 1786, il fut chirurgien de la Grande Armée, premier adjoint au maire et médecin respecté dans tout le pays vizillois. Voici ses mémoires, épisode par épisode."
 accueil = f'''<section class="affiche">
-<div class="bande"><h1>{NOM}</h1>
+<div class="bande"><h1><span>Le feuilleton de</span> <span>Basile Bonnardon</span></h1>
 <div><p>{typo(accroche)}</p>
 <div class="boutons"><a class="bouton" href="prologue.html">Commencer par le prologue</a><a class="bouton creux" href="{F_(der)}">Lire le dernier épisode</a></div></div></div>
 <img src="images/vizille-1835.jpg" srcset="images/petit/vizille-1835.jpg 1000w, images/vizille-1835.jpg 2000w" sizes="100vw" width="2000" height="1369" alt="Vizille vers 1835 : le château domine les maisons du bourg, des habitants marchent sur la route pavée.">
 <p class="bande legende">{typo("Vizille vers 1835, du vivant de Basile. Lithographie d'Alexandre Debelle, <cite>Album du Dauphiné</cite>.")}</p>
 </section>
-<div class="bande"><a class="une" href="{F_(der)}">{vignette(der['img'], False, '(max-width:760px) 92vw, 58vw')}<span class="dire"><small>{typo(meta(der))}</small><strong>{typo(der['titre'])}</strong><span>{typo(der['resume'])}</span><em>Lire l’épisode</em></span></a></div>
 <section class="bande liste"><div class="chef"><h2 class="rubrique">Tous les épisodes</h2><div class="lieux" role="group" aria-label="Trier par lieu"><button type="button" id="tous" aria-pressed="true">Tous les lieux</button>{lieux}</div></div>
 <ul class="cartes" id="cartes">{cartes}</ul></section>
 <script>
@@ -171,16 +176,16 @@ for(const b of boutons)b.addEventListener('click',()=>{{
 }});
 }}
 </script>'''
-pages['index.html'] = page('index.html', NOM, accroche, accueil, 'episodes', 'accueil', "Vizille vers 1835, lithographie d'Alexandre Debelle.")
+pages['index.html'] = page('index.html', NOM, accroche, accueil, 'episodes', 'accueil', "Vizille vers 1835, lithographie d'Alexandre Debelle.", marque=False)
 
 # ---- Sa vie
-vie = ''.join(f'<li><b>{a}</b><span>{typo(t)}' + (f' <a href="{l}.html">{"Lire le prologue" if l == "prologue" else "Lire l’épisode " + l.split("-")[1]}</a>' if l else '') + '</span></li>' for a, t, l in VIE)
-chapeau_vie = "Fils d'un chirurgien de Vizille, apprenti graveur, étudiant à Paris, chirurgien de la Grande Armée, adjoint au maire et médecin dans son bourg natal, il a vécu de la Révolution au Second Empire."
+vie = ''.join(f'<li><b>{a}</b><span>{typo(t)}' + (f' <a href="{l}.html">{"Prologue" if l == "prologue" else "Épisode " + l.split("-")[1]}</a>' if l else '') + '</span></li>' for a, t, l in VIE)
+chapeau_vie = "Fils d'un chirurgien de Vizille, apprenti graveur puis étudiant à Paris, il suivit la Grande Armée avant de devenir premier adjoint au maire et médecin respecté dans tout le pays vizillois. Il a vécu de la Révolution au Second Empire."
 pages['sa-vie.html'] = page('sa-vie.html', 'La vie de Basile Bonnardon', chapeau_vie, f'''<div class="bande tete"><div class="intro"><h1>La vie de Basile Bonnardon</h1>
 <p class="chapeau">{typo(chapeau_vie)}</p>
 <p>{typo("Il tenait un journal, qui a brûlé en 1825 dans l'incendie de Vizille. En 1852, à soixante-six ans, il reprit la plume pour raconter sa vie de mémoire. Un descendant, Pierre Causse, a recopié ce second manuscrit à la machine avant de le rendre à un lointain cousin. C'est cette copie que les Amis de l'Histoire du Pays Vizillois ont publiée.")}</p></div>
-<figure class="portrait">{image("portrait", 960, 1054, "Portrait peint de Basile Bonnardon âgé, crâne dégarni, favoris blancs, cravate blanche et manteau brun.", False)}<figcaption>Basile Bonnardon. <span>{typo("Interprétation de Michel Thuillier, d'après le tableau de famille reproduit sur la couverture du livre.")}</span></figcaption></figure></div>
-<section class="bande dates"><h2 class="rubrique">En quelques dates</h2><ul class="vie">{vie}</ul></section>''', 'vie', 'sa-vie', 'Portrait de Basile Bonnardon.')
+<figure class="portrait">{image("portrait", 960, 1054, "Portrait peint de Basile Bonnardon âgé, crâne dégarni, favoris blancs, cravate blanche et manteau brun.", False)}<figcaption><span>{typo("Interprétation de Michel Thuillier, d'après le tableau de famille reproduit sur la couverture du livre.")}</span></figcaption></figure></div>
+<section class="bande dates"><h2 class="rubrique">En quelques dates</h2><ul class="vie">{vie}</ul></section>''', 'vie', 'sa-vie', 'Portrait de Basile Bonnardon.', marque=False)
 
 # ---- Le livre
 desc_livre = "Un beau livre de près de 280 pages au format A4, imprimé sur papier épais et abondamment illustré. 30 €, à la permanence de l'association ou par la poste."
@@ -193,14 +198,14 @@ pages['le-livre.html'] = page('le-livre.html', 'Les mémoires de Basile Bonnardo
 <div><h2>À la permanence</h2><p>{typo("325 rue de la République, à Vizille, le lundi de 14 h à 17 h, hors vacances scolaires.")}</p><p>Reprise en janvier{N}2027.</p></div>
 <div><h2>Par la poste</h2><p>{typo("Prévoir 15 € de port. Le bon de commande se trouve sur")} <a href="{ASSO}nos-publications/">le site de l’association</a>.</p></div>
 <div><h2>Par téléphone ou par courriel</h2><p><a href="tel:+33684550668">06 84 55 06 68</a></p><p><a href="mailto:amis-histoire-vizille@laposte.net">amis-histoire-vizille@laposte.net</a></p></div>
-</div></div>''', 'livre', 'le-livre', 'Couverture du livre Les mémoires de Basile Bonnardon.', appel=False)
+</div></div>''', 'livre', 'le-livre', 'Couverture du livre Les mémoires de Basile Bonnardon.', appel=False, marque=False)
 
 # ---- Mentions légales et crédits
 credits = ''.join(f'<li>{typo(v[0])} <span>{typo(v[1])}.</span></li>' for v in IMAGES.values())
 credits = f'<li>{typo("Vizille vers 1835 (bandeau d&#39;accueil).").replace("&#39;", "’")} <span>{typo("Lithographie d’Alexandre Debelle, <cite>Album du Dauphiné</cite>")}.</span></li>' + credits
 credits += f'<li>Portrait de Basile Bonnardon. <span>{typo("Interprétation de Michel Thuillier, d’après le tableau de famille reproduit sur la couverture du livre.")}</span></li>'
 credits += f'<li>Couverture du livre. <span>{typo("Les Amis de l’Histoire du Pays Vizillois, 2015.")}</span></li>'
-pages['mentions-legales.html'] = page('mentions-legales.html', 'Mentions légales et crédits', "Éditeur, hébergeur, données personnelles, sources des textes et origine des images du feuilleton de Basile.", f'''<div class="bande mentions"><h1>Mentions légales et crédits</h1>
+pages['mentions-legales.html'] = page('mentions-legales.html', 'Mentions légales et crédits', "Éditeur, hébergeur, données personnelles, sources des textes et origine des images du feuilleton de Basile Bonnardon.", f'''<div class="bande mentions"><h1>Mentions légales et crédits</h1>
 <div class="blocs">
 <section><h2>Éditeur</h2><p>Les Amis de l’Histoire du Pays Vizillois, association régie par la loi du 1<sup>er</sup>{N}juillet 1901.</p><p>Directeur de la publication{N}: Michel Thuillier</p><p>325 rue de la République, 38220{N}Vizille</p><p><a href="tel:+33684550668">06 84 55 06 68</a></p><p><a href="mailto:amis-histoire-vizille@laposte.net">amis-histoire-vizille@laposte.net</a></p></section>
 <section><h2>Hébergeur</h2><p>GitHub, Inc.</p><p>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</p><p><a href="tel:+18774484820">+1 877 448 4820</a></p></section>

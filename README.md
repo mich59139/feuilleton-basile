@@ -1,4 +1,4 @@
-# Le feuilleton de Basile
+# Le feuilleton de Basile Bonnardon
 
 Feuilleton historique des Amis de l'Histoire du Pays Vizillois, d'après *Les mémoires de Basile Bonnardon*.
 

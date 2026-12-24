@@ -19,20 +19,23 @@ open(S+'icone.svg','w').write(svg)
 
 base='''<meta charset=utf-8><base href="file://%s"><link rel=stylesheet href=style.css><style>
 html,body{width:1200px;height:630px;overflow:hidden;background:#a9c4e8;color:#171b26}
-.cadre{position:relative;width:1200px;height:630px;overflow:hidden}
-.cadre>img{position:absolute;inset:0;width:1200px;height:630px;object-fit:cover;max-width:none}
+.cadre{position:relative;width:1200px;height:492px;overflow:hidden;background:#a9c4e8}
+.cadre>img{position:absolute;inset:0;width:1200px;height:492px;object-fit:cover;max-width:none}
 .encre>img{mix-blend-mode:multiply}
-.nom{position:absolute;left:0;bottom:0;background:#a9c4e8;padding:26px 44px 30px 44px;font:italic 500 40px/1.05 Bodoni}
-.nom b{display:block;font:500 86px/1 Bodoni;margin-top:8px;color:#9d1239}
+.pied{position:absolute;left:0;right:0;bottom:0;height:138px;background:#1d2c50;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 44px}
+.pied p{margin:0;font:italic 500 34px/1.1 Bodoni}.pied p,.pied b{white-space:nowrap}.pied b{display:block;font:500 56px/1 Bodoni;margin-top:8px}
+.pied img{width:240px;height:auto;flex:none;max-width:none}
 </style>''' % S
+PIED=lambda haut,bas: f'<div class=pied><p>{haut}<b>{bas}</b></p><img src="images/logo.webp"></div>'
+# Facebook écrit le titre de la page sous l'image : l'image ne le répète pas
 def episode(e):
     img=e['img']; sorte=IMAGES[img][2]
-    pos={'mesage':'50% 4%','premol-1835':'50% 40%','sechilienne-1902':'50% 45%','chateau-1835':'50% 45%','briancon-1835':'50% 20%','laffrey':'50% 40%','boilly-1803':'50% 80%'}.get(img,'50% 50%')
-    return base+f'<div class="cadre {sorte}"><img src="images/{img}.jpg" style="object-position:{pos}"><div class=nom{" style='bottom:auto;top:0'" if img=="fusees-1827" else ""}>Le feuilleton de Basile<b>{e["rang"]}</b></div></div>'
+    pos={'mesage':'50% 4%','premol-1835':'50% 45%','sechilienne-1902':'50% 16%','briancon-1835':'50% 20%','laffrey':'50% 45%','boilly-1803':'50% 85%','chateau-duchemin':'50% 30%','fusees-1827':'50% 100%'}.get(img,'50% 60%')
+    return base+f'<div class="cadre {sorte}"><img src="images/{img}.jpg" style="object-position:{pos}"></div>'+PIED('Le feuilleton de','Basile Bonnardon')
 pages={e['id']:episode(e) for e in EPISODES}
-pages['accueil']=base+'''<div class="cadre encre"><img src="images/vizille-1835.jpg" style="object-position:50% 100%"><div class=nom style="padding:30px 48px 36px 48px"><b style="margin:0;font-size:104px;line-height:.96;color:#171b26">Le feuilleton<br>de Basile</b></div></div>'''
-pages['sa-vie']=base+'''<div class="cadre" style="display:grid;grid-template-columns:1fr 575px"><div style="padding:0 40px 54px 56px;align-self:end"><div style="font:italic 500 40px/1.05 Bodoni">Le feuilleton de Basile</div><div style="font:500 96px/.98 Bodoni;margin-top:14px">La vie de Basile Bonnardon</div></div><img src="images/portrait.jpg" style="position:static;width:575px;height:630px;object-position:50% 20%"></div>'''
-pages['le-livre']=base+'''<div class="cadre" style="background:#1d2c50;color:#fff"><img src="images/couverture.jpg" style="inset:auto;left:64px;top:40px;width:388px;height:550px;box-shadow:0 14px 34px rgb(0 0 0/.4)"><div style="position:absolute;left:512px;right:56px;top:112px"><div style="font:500 92px/1 Bodoni">Les mémoires de Basile Bonnardon</div><div style="font:400 34px/1.35 Literata;margin-top:30px">Médecin vizillois, chirurgien de la Grande Armée, 1786-1863</div></div></div>'''
+pages['accueil']=base+'<div class="cadre encre"><img src="images/vizille-1835.jpg" style="object-position:50% 34%"></div>'+PIED('Vizille, 1786-1863','Chirurgien de la Grande Armée')
+pages['sa-vie']=base+'''<div class="cadre" style="display:grid;grid-template-columns:1fr 560px"><div style="padding:0 20px 0 44px;align-self:center;white-space:nowrap;font:500 47px/1.5 Bodoni">Apprenti graveur<br>Étudiant à Paris<br>Chirurgien militaire<br>Médecin à Vizille<br>Premier adjoint au maire</div><img src="images/portrait.jpg" style="position:static;width:560px;height:492px;object-position:50% 12%"></div>'''+PIED('De la Révolution','au Second Empire')
+pages['le-livre']=base+'''<div class="cadre"><img src="images/couverture.jpg" style="inset:auto;left:44px;top:30px;width:326px;height:462px;object-position:50% 0"><div style="position:absolute;left:430px;right:44px;top:96px;font:500 64px/1.28 Bodoni">Près de 280 pages<br>au format A4,<br>abondamment illustrées</div></div>'''+PIED('À la permanence ou par la poste','30 €')
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome',args=['--allow-file-access-from-files'])
     pg=b.new_page(viewport={'width':1200,'height':630})

@@ -27,7 +27,7 @@ Ces visiteurs, Pierre et Anne-Marie Causse, détiennent un trésor : les souveni
 Le journal d'origine a brûlé en 1825 dans l'incendie de Vizille. Le manuscrit réécrit de mémoire à partir de 1852 a été rendu à un lointain cousin et Robert Aillaud ne le verra jamais. Le livre repose sur la copie.
 Pierre Causse refusera toujours de la publier : il juge la vie militaire de son aïeul « bien trop dépravée ». En 2008, sa veuve de 95 ans glisse à Robert Aillaud : « Après deux siècles, il y a prescription. »
 ## Ce que racontent ces pages
-Un pensionnaire de quinze ans traverse de nuit le cimetière de Séchilienne, sous les chauves-souris, pour rejoindre une bergère. Un jeune chirurgien suit la Grande Armée d'Essling à Wagram. Un adjoint au maire voit Napoléon traverser Vizille le chapeau à la main puis, dix ans plus tard, une pluie de feu s'abattre sur le bourg, pareille à de la neige.
+Un pensionnaire de quinze ans traverse de nuit le cimetière de Séchilienne, sous les chauves-souris, pour rejoindre une bergère. Un jeune chirurgien suit la Grande Armée d'Essling à Wagram. Un premier adjoint au maire voit Napoléon traverser Vizille le chapeau à la main puis, dix ans plus tard, une pluie de feu s'abattre sur le bourg, pareille à de la neige.
 Ces trois hommes n'en font qu'un : Basile Bonnardon.
 Avec lui, ce feuilleton vous emmènera de village en village : de Jarrie à Livet-et-Gavet, de Laffrey à Vaulnaveys, en passant par Notre-Dame-de-Mésage, Séchilienne ou Saint-Jean-de-Vaulx.""",
   suite="L'histoire des Bonnardon à Vizille s'ouvre en 1625, avec la lettre d'un soldat à sa sœur."),
@@ -39,7 +39,7 @@ Avec lui, ce feuilleton vous emmènera de village en village : de Jarrie à Live
 Son fils, tailleur d'habits, est aussi garde au château. Son petit-fils, Jacques, né en 1712, devient chirurgien et ajoute à son métier un commerce de chanvre qui fait travailler trente à quarante ouvriers. Le voilà parmi les hommes les plus aisés du pays.
 Consul de Vizille, il porte le dais à la procession de la Fête-Dieu et choisit pour l'accompagner ses trois fils, richement vêtus. En 1778, depuis la foire de Beaucaire où il a fait de brillantes affaires, il écrit à sa femme d'acheter « la plus belle propriété qu'elle pourrait trouver dans le pays ». Ce sera le domaine de Saint-Georges, à Vaulnaveys.
 ## Trois fils, trois branches
-Ses trois fils fondent les trois grandes lignées familiales. L'aîné, surnommé « le Dose », est batailleur et amateur de bonne chère. Pierre, dit « le Briançonnais », chirurgien, est le père de Basile. François, dit « le Magistrat », maire de Vizille, est si fort qu'il soulève des poids énormes avec ses dents.
+Chacun fonde l'une des grandes lignées de la famille. L'aîné, surnommé « le Dose », est batailleur et amateur de bonne chère. Pierre, dit « le Briançonnais », chirurgien, est le père de Basile. François, dit « le Magistrat », maire de Vizille, est si fort qu'il soulève des poids énormes avec ses dents.
 Basile gardait précieusement le congé militaire de ce grand-père, collé sur le panneau d'un vieux garde-manger sauvé des flammes. Il posait alors cette question à ses enfants : « C'est un souvenir de famille, le conservera-t-on ? »""",
   suite="Le Dose, le Briançonnais, le Magistrat : Basile consacre de longues pages à ces trois caractères bien trempés et à leurs descendants. Le feuilleton passe directement à sa propre naissance."),
 
@@ -49,7 +49,7 @@ Basile gardait précieusement le congé militaire de ce grand-père, collé sur 
   texte="""Vizille, 28 juillet 1786. Anne Chaffoin, épouse de Pierre Bonnardon, dit « le Briançonnais », met au monde son septième enfant après quatre jours de souffrances. Plusieurs de ses aînés sont nés au Villard-Saint-Christophe ou à Vaulnaveys-le-Haut ; lui voit le jour à Vizille, dans la maison familiale. Ce sera le dernier de la famille : Antoine Basile.
 ## Des parrains de haut rang
 Le lendemain, l'enfant est porté au baptême par son frère aîné et sa cousine Magdeleine, deux enfants eux-mêmes. Ils ne sont pourtant que des remplaçants. Les véritables parrain et marraine sont le grand vicaire et la supérieure des Chartreusines de Prémol, couvent dont Pierre Bonnardon est le médecin très apprécié.
-Quand la Révolution supprime le couvent, le médecin prend des risques : il met chartreux et chartreusines à l'abri dans sa propriété de Vaulnaveys pendant plus de six semaines.
+Quand la Révolution ferme le couvent, il prend des risques : religieux et religieuses trouvent refuge dans sa propriété de Vaulnaveys pendant plus de six semaines.
 Des années plus tard, les deux grands personnages viennent rendre visite à leur filleul. L'un vit à Lyon, l'autre en Bourgogne ; tous deux appartiennent à de très grandes familles. Basile écrira : « Je crois que sans les évènements politiques qui firent supprimer les couvents, j'aurais obtenu de grandes faveurs de ces parrains. »
 ## Basile ou Hélie
 Dans son entourage, Basile est aussi appelé Hélie. Il ajoutera même ce prénom sur son diplôme de docteur en médecine, avant de constater qu'il ne figure pas sur son acte de naissance.""",
@@ -63,7 +63,7 @@ L'enfant est laissé aux soins d'une domestique qui s'est attachée à lui : Mar
 L'enfant survit. Mariée et mère de famille, Marion lui garde toute sa vie la même affection. Elle meurt peu après le retour de Basile de ses campagnes. Il écrira : « Je regrette bien de n'avoir pu ni à elle ni à sa famille donner un témoignage de ma reconnaissance. »
 ## Vizille au cœur de la Révolution
 Basile va avoir deux ans lorsque, le 21 juillet 1788, les représentants du Dauphiné se réunissent au château de Vizille.
-Son père, Pierre Bonnardon, accueille la Révolution avec enthousiasme : capitaine des grenadiers de la garde nationale de Vizille, il garde chez lui le drapeau du bataillon. Lorsque le roi est déchu, il démissionne de tous ses emplois. Il cache pendant plusieurs jours un colonel noble en fuite, alors que la loi punit de mort quiconque héberge un proscrit.
+Son père, Pierre Bonnardon, accueille la Révolution avec enthousiasme : capitaine des grenadiers de la garde nationale de Vizille, il conserve chez lui le drapeau du bataillon. Lorsque le roi est déchu, il démissionne de tous ses emplois. Il cache pendant plusieurs jours un colonel noble en fuite, alors que la loi punit de mort quiconque héberge un proscrit.
 [[img]]
 La famille connaît alors la gêne, parfois même la misère. Il lui arrive de n'avoir pour toute nourriture que le pain et les quelques denrées apportés par un ami, M. Boujart, riche fermier du mas du Paillet à Vaulnaveys-le-Bas.
 En 1793, l'hospice de Vizille est détruit. Sa chapelle, dont l'enfant se rappellera la niche garnie de coquillages près du bénitier, devient le siège de la société populaire. Basile écrira : « Je ne rappelle jamais à ma mémoire sans un sentiment d'effroi, les jours néfastes de mes premières années. »""",
@@ -74,7 +74,7 @@ En 1793, l'hospice de Vizille est détruit. Sa chapelle, dont l'enfant se rappel
   quand='Août 1800', ou='Vizille', avec_='Pierre Bonnardon, dit « le Briançonnais »', lieux=['Vizille'],
   texte="""Pierre Bonnardon soigne sa mise et ses mains. Il ne parle que le français, même à ses domestiques. Marcheur infatigable, il raconte avoir fait le trajet de Briançon à Vizille en douze heures, par des chemins de montagne souvent couverts de neige. Basile précise que son père ne mentait jamais.
 ## Le fauteuil des Chartreusines
-Depuis longtemps, un asthme compliqué d'une hydropisie de poitrine l'empêche de s'allonger. Il passe ses nuits près du feu, dans son petit salon, assis dans un fauteuil que les Chartreusines de Prémol ont fait construire pour lui. Ce fauteuil est un véritable chef-d'œuvre : roulettes, écrans, coussins, abat-jour, petite table pour écrire et manger. Des ressorts permettent au malade de le déplacer, de l'incliner ou de le redresser sans l'aide de personne.
+Depuis longtemps, un asthme compliqué d'une hydropisie de poitrine l'empêche de s'allonger. Il passe ses nuits près du feu, dans son petit salon, assis dans un fauteuil que les Chartreusines de Prémol ont fait construire pour lui. C'est un véritable chef-d'œuvre : roulettes, écrans, coussins, abat-jour, petite table pour écrire et manger. Des ressorts permettent au malade de le déplacer, de l'incliner ou de le redresser sans l'aide de personne.
 ## Les dernières recommandations
 Il annonce l'heure de sa mort à quelques minutes près. Le dernier soir, il envoie son épouse se coucher et garde près de lui Basile, qui a quatorze ans. Il ne lui reste, dit-il, que quelques instants à vivre. Il regrette l'absence de son fils aîné, à qui il aurait voulu dire les mêmes choses. Viennent alors les recommandations :
 - être toujours sage ;
@@ -98,7 +98,7 @@ Le fauteuil des Chartreusines disparaîtra en 1825 dans l'incendie de la maison 
 Le frère cadet d'un des associés, qui déteste le cousin Jacques, se venge sur Basile. Vingt fois par jour, il le détourne de son travail pour diverses corvées : tourner la meule, rapporter de l'eau, porter des billets à des jeunes filles ou faire des courses chez les menuisiers.
 Basile n'apprend rien et devient le souffre-douleur de l'atelier. Il supplie sa mère de le retirer, en vain.
 ## La « peau de chien »
-Un jour, l'Arnold cadet l'envoie chez les menuisiers demander de la « peau de chien ». Il s'agit en réalité de peau de chien de mer, un petit squale dont la peau rugueuse servait à polir le bois.
+Un jour, l'Arnold cadet l'envoie chez les menuisiers demander de la « peau de chien ». Le mot désigne en réalité le cuir rugueux d'un petit squale, employé pour polir le bois.
 Le chef menuisier, un vieillard irascible, prend la demande pour une insolence et lui administre une volée de coups de règle. Basile en garde les marques plusieurs jours et le souvenir plus d'un demi-siècle.
 Il ne retournera jamais à l'atelier : « Ainsi finit ma vie de graveur sur bois. »
 [[img]]""",
@@ -112,13 +112,13 @@ Son frère aîné vient souvent le voir et l'entraîne au cabaret. Au cours de c
 ## La traversée du cimetière
 Reste à sortir la nuit. Avec son camarade de lit, il dévisse la serrure du dortoir et musèle le chien de garde. Mais la cure est bâtie au milieu du cimetière, à côté des ruines de l'ancien hôpital des lépreux, peuplées de hiboux et de milliers de chauves-souris. Seul parmi les tombes, couvert d'une sueur froide, Basile s'élance dans la nuit noire.
 Plus d'un demi-siècle plus tard, il écrit encore : « Il me semble que mes cheveux se dressent sur ma tête à ce souvenir. »
-La peur finit par s'émousser, mais le curé finit par découvrir les absences de son élève et le renvoie. Basile regrettera toute sa vie ces études interrompues.""",
+La peur s'émousse avec le temps, mais le curé finit par découvrir les absences de son élève et le renvoie. Basile regrettera toute sa vie ces études interrompues.""",
   suite="À Grenoble, Basile loge au sommet de la plus haute tour de la ville, chez un pharmacien qui fabrique l'élixir des Chartreux. Sa chambre est équipée d'une lunette d'approche, dont l'usage ne sera pas toujours scientifique."),
 
  dict(id='episode-7', rang='Épisode 7', titre='La tour de la rue Brocherie', date='9 décembre 2026', img='grenoble-1835', img2='brocherie',
   resume="À Grenoble, Basile loge au sommet de la plus haute tour de la ville, chez le pharmacien de l'élixir des Chartreux.",
   quand='Vers 1801', ou='Grenoble, rue Brocherie', avec_='M. Liotard et M. Silvy', lieux=['Grenoble'],
-  texte="""Renvoyé de Séchilienne, Basile est placé par sa mère à Grenoble, chez un ami de son père : M. Liotard, pharmacien rue Brocherie et pharmacien de l'hôpital militaire. Cet ancien frère lai de la chartreuse de Prémol, au-dessus de Vaulnaveys, y tenait la pharmacie du couvent. Il en a rapporté une copie de la recette de l'élixir des Chartreux, dont il fait un grand commerce.
+  texte="""Renvoyé de Séchilienne, Basile est placé par sa mère à Grenoble, chez un ami de son père : M. Liotard, pharmacien rue Brocherie et à l'hôpital militaire. Cet ancien frère lai de la chartreuse de Prémol, au-dessus de Vaulnaveys, y tenait la pharmacie du couvent. Il en a rapporté une copie de la recette de l'élixir des Chartreux, dont il fait un grand commerce.
 Ce nom est connu des historiens de la liqueur de Chartreuse : après la Révolution, une copie du manuscrit de l'élixir est passée entre les mains d'un pharmacien grenoblois nommé Liotard. Basile, qui a vécu sous son toit, en apporte un témoignage de première main.
 [[img]]
 ## La chambre aux lunettes
@@ -137,7 +137,7 @@ Au bout de huit mois, il obtient de quitter la pharmacie pour la médecine. Sa m
 Les arbres de la liberté et leurs bonnets phrygiens ont presque tous disparu, les inscriptions révolutionnaires s'effacent des édifices publics, les routes sont mal entretenues mais sûres. Basile ne s'émeut vraiment qu'à Sens, devant la belle cathédrale en cours de restauration.
 Pendant tout le trajet, Honnorat ne quitte pas son protégé d'une semelle. Il règle les dépenses et un seul regard un peu sévère suffit à corriger les envies du garçon.
 ## Première soirée à Paris
-Le soir même de l'arrivée, Honnorat, grand amateur de théâtre, veut assister à une représentation au Théâtre-Français. Un guide leur fait payer six francs une course qui en aurait coûté un en voiture. Au retour, sans guide cette fois, ils s'égarent au milieu d'une foule de filles de joie. Honnorat, qui ne plaisante pas sur ce chapitre, joue des bras à droite et à gauche pour se dégager, Basile l'imite, les demoiselles crient au secours et les deux amis détalent.
+Le soir même de l'arrivée, Honnorat, grand amateur de spectacles, veut assister à une représentation au Théâtre-Français. Un guide leur fait payer six francs une course qui en aurait coûté un en voiture. Au retour, sans guide cette fois, ils s'égarent au milieu d'une foule de filles de joie. Honnorat, qui ne plaisante pas sur ce chapitre, joue des bras à droite et à gauche pour se dégager, Basile l'imite, les demoiselles crient au secours et les deux amis détalent.
 Après près de deux heures d'errance, épuisés, ils entrent chez un marchand de vin ouvert la nuit. Le brave commerçant comprend vite, écrit Basile, « combien nous étions novices » et leur prête un garçon de comptoir pour les reconduire à leur hôtel, distant de plusieurs kilomètres.
 Deux jours plus tard, les voilà installés dans une chambre garnie de la rue des Fossés-Monsieur-le-Prince, près du Luxembourg et de l'École de médecine. Les études peuvent commencer.""",
   suite="Avant les études de médecine, un retour en arrière s'impose : que contenait donc le gros paquet remis à Basile au moment du départ ?"),
@@ -146,12 +146,12 @@ Deux jours plus tard, les voilà installés dans une chambre garnie de la rue de
   resume="Retour sur le départ de Basile et sur ce que sa mère lui avait fait remettre dans un gros paquet ficelé.",
   quand='Novembre 1802', ou='Vizille, Eybens', avec_='Sa mère, Colin, Simon Honnorat', lieux=['Vizille','Eybens'],
   texte="""À la fin de l'épisode 7, l'homme de confiance de la maison tendait à Basile un gros paquet soigneusement ficelé. Voici d'où il venait et ce qu'il contenait.
-Tout part d'une rencontre. À Grenoble, Basile se lie avec Simon Honnorat, futur médecin à Digne. Né à Allos, dans les Basses-Alpes, élevé par un oncle curé qui avait quitté son ministère pour l'instruire, ce jeune homme lit le grec, le latin et l'italien. Marié jeune pour échapper au service militaire, déjà père de trois enfants, il a laissé sa famille pour étudier la médecine et les sciences naturelles. Basile lui vouera toute sa vie une admiration sans réserve : « C'était l'homme le plus laborieux et le plus vertueux que j'ai jamais connu. »
+Tout part d'une rencontre. À Grenoble, Basile se lie avec Simon Honnorat, futur médecin à Digne. Né à Allos, dans les Basses-Alpes, élevé par un oncle curé qui avait quitté son ministère pour l'instruire, il lit le grec, le latin et l'italien. Marié jeune pour échapper au service militaire, déjà père de trois enfants, il a laissé sa famille pour étudier la médecine et les sciences naturelles. Basile lui vouera toute sa vie une admiration sans réserve : « C'était l'homme le plus laborieux et le plus vertueux que j'ai jamais connu. »
 La mère de Basile, enchantée de cette amitié, apprend qu'Honnorat part pour Paris. Elle le prie aussitôt d'emmener son fils. Basile n'a que seize ans. Il reconnaîtra plus tard qu'il était bien risqué d'envoyer un garçon de cet âge, la bourse bien garnie, dans le Paris de l'époque.
 ## La dinde du repas d'adieu
 Avant le départ, la mère réunit quelques amis autour d'une dinde rôtie qu'elle a élevée elle-même. Une bonne part est mise de côté, sans que Basile sache pour qui.
 Le jour venu, Colin, ancien cocher devenu l'homme de confiance de la maison, accompagne Basile jusqu'à Eybens, d'où il doit ramener le cheval. Pas plus loin : au-delà, une barrière fait payer 25 centimes pour l'entretien des routes et la mère tient à cette économie. Au moment de la séparation, Colin sort de sa poche le gros paquet qu'il avait ordre de remettre au voyageur. C'est le morceau de dinde, pour que Basile ne manque pas d'un bon repas en chemin.
-## Des pièces d'or dans la poche
+## Le cadeau à Colin
 Basile s'en amuse. La même mère lui a rempli la poche de pièces d'or de 48 francs, de quoi s'offrir une volaille en route si l'envie l'en prenait. Il lui faut presque employer la force pour que Colin accepte de garder le cadeau et de le partager avec sa famille.""",
   suite="Trois années d'études attendent Basile à Paris. Il en sortira chirurgien militaire."),
 
@@ -181,8 +181,9 @@ VIE = [
  ('1807', "Il rejoint la Grande Armée en Pologne.", ''),
  ('1809', "Essling puis Wagram.", ''),
  ('1812', "Mariage. Le repas de noces est servi dans une ferme de Notre-Dame-de-Mésage.", 'prologue'),
- ('1815', "Adjoint au maire, il voit Napoléon traverser Vizille le chapeau à la main.", ''),
+ ('1815', "Premier adjoint au maire et commandant de la garde nationale, il accueille Napoléon à l'entrée de Vizille.", ''),
  ('1825', "L'incendie de Vizille détruit sa maison et son journal.", ''),
+ ('1836', "L'Académie royale de médecine lui décerne une médaille d'or pour son action en faveur de la vaccine.", ''),
  ('1852', "Il réécrit ses souvenirs de mémoire.", ''),
  ('1863', "Mort de Basile Bonnardon.", ''),
  ('2015', "Les Amis de l'Histoire du Pays Vizillois publient ses mémoires.", ''),
