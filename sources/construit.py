@@ -9,8 +9,9 @@ from scenes import S, OBJETS, calques, variables, lignes
 ADRESSE = 'https://mich59139.github.io/feuilleton-basile/'
 ASSO = 'https://www.amisdelhistoiredupaysvizillois.fr/'
 FACEBOOK = 'https://www.facebook.com/profile.php?id=61559903292990'
-NOM = 'Le feuilleton de Basile Bonnardon'
 N = '\u00a0'; F = '\u202f'
+NOM = f'Basile Bonnardon{N}: le feuilleton'
+IMAGES_FB = '2'   # à augmenter quand une image de partage change, car Facebook garde longtemps l'ancienne
 LOGO_L, LOGO_H = 560, 267
 
 
@@ -90,7 +91,7 @@ def corps(e):
 def meta(e): return e['rang'] + (', ' + e['date'] if e['date'] else '')
 
 
-MARQUE = '<a class="marque" href="{}index.html">Le feuilleton de <span>Basile Bonnardon</span></a>'
+MARQUE = '<a class="marque" href="{}index.html"><span>Basile Bonnardon\u00a0:</span> <span>le feuilleton</span></a>'
 
 
 def logo(racine=''):
@@ -110,7 +111,7 @@ def page(fichier, titre, description, contenu, onglet='', partage='premiere-page
 <meta property="og:url" content="{adresse}">
 <meta property="og:title" content="{brut(titre_partage or titre)}">
 <meta property="og:description" content="{brut(description)}">
-<meta property="og:image" content="{ADRESSE}partage/{partage}.jpg">
+<meta property="og:image" content="{ADRESSE}partage/{partage}.jpg?v={IMAGES_FB}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{brut(alt_partage)}">
@@ -199,7 +200,7 @@ for(const b of boutons)b.addEventListener('click',()=>{{
 }});
 }}
 </script>'''
-pages['index.html'] = page('index.html', NOM, accroche, accueil, 'episodes', alt_partage='Le feuilleton de Basile Bonnardon : son portrait veille sur Vizille.', titre_partage="Les mémoires d'un médecin vizillois, chirurgien de la Grande Armée", marque=False, i='accueil')
+pages['index.html'] = page('index.html', NOM, accroche, accueil, 'episodes', alt_partage='Le portrait de Basile Bonnardon veille sur Vizille.', titre_partage="Les mémoires d'un médecin vizillois, chirurgien de la Grande Armée", marque=False, i='accueil')
 
 # ---- Sa vie : en couleur, les dates déjà racontées dans le feuilleton
 def date(a, txt, l):
@@ -233,7 +234,7 @@ nom_scene = {e['id']: e['rang'] for e in EPISODES}; nom_scene.update(accueil='Ac
 credits = ''.join(f'<li>{nom_scene[i]}. {typo(s["leg"])} <span>{typo(s["cred"])}.</span></li>' for i, s in S.items())
 credits += ''.join(f'<li>{typo(v[0])} <span>{typo(v[1])}.</span></li>' for v in IMAGES.values())
 credits += f'<li>Couverture du livre. <span>{typo("Les Amis de l’Histoire du Pays Vizillois, 2015.")}</span></li>'
-pages['mentions-legales.html'] = page('mentions-legales.html', 'Mentions légales et crédits', "Éditeur, hébergeur, données personnelles, sources des textes et origine des images du feuilleton de Basile Bonnardon.", f'''<div class="bande mentions"><h1>Mentions légales et crédits</h1>
+pages['mentions-legales.html'] = page('mentions-legales.html', 'Mentions légales et crédits', "Éditeur, hébergeur, données personnelles, sources des textes et origine des images du feuilleton consacré à Basile Bonnardon.", f'''<div class="bande mentions"><h1>Mentions légales et crédits</h1>
 <div class="blocs">
 <section><h2>Éditeur</h2><p>Les Amis de l’Histoire du Pays Vizillois, association régie par la loi du 1<sup>er</sup>{N}juillet 1901.</p><p>Directeur de la publication{N}: Michel Thuillier</p><p>325 rue de la République, 38220{N}Vizille</p><p><a href="tel:+33684550668">06 84 55 06 68</a></p><p><a href="mailto:amis-histoire-vizille@laposte.net">amis-histoire-vizille@laposte.net</a></p></section>
 <section><h2>Hébergeur</h2><p>GitHub, Inc.</p><p>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</p><p><a href="tel:+18774484820">+1 877 448 4820</a></p></section>

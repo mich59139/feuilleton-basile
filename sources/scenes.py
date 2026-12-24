@@ -7,7 +7,7 @@
 ALBUM = '<cite>Album du Dauphiné</cite>'
 RM = 'Rijksmuseum, Amsterdam'
 S = {
- 'accueil': dict(titre=['Le feuilleton', 'de Basile', 'Bonnardon'], corps=150, fond='#8eacd8', encre='#17233f', pays='vizille', l=2000, h=1369, objets=[('portrait', 330, -190, 980, 0)], affiche=(1.25, .41, 1500), large=(.1, 5.19, 60),
+ 'accueil': dict(titre=['Basile', 'Bonnardon\u00a0:', 'le feuilleton'], corps=150, fond='#8eacd8', encre='#17233f', pays='vizille', l=2000, h=1369, objets=[('portrait', 330, -190, 980, 0)], affiche=(1.25, .41, 1500), large=(.12, 5.57, 60),
   leg="Basile Bonnardon veille sur Vizille.",
   cred="Lithographie d'Alexandre Debelle, vers 1835, " + ALBUM + ". Portrait interprété par Michel Thuillier d'après le tableau de famille"),
  'vie': dict(titre=['La vie', 'de Basile', 'Bonnardon'], corps=168, fond='#c3b2df', encre='#17233f', pays='', l=960, h=1054, objets=[('portrait', 0, 0, 960, 0)], affiche=(.86, .418, 1490), large=(.17, 5.19, 48),
