@@ -1,46 +1,46 @@
 # Icône et images d'aperçu (1200 x 630) affichées par Facebook quand une adresse est partagée
 # Usage : python3 sources/apercus.py   (demande les modules fonttools, brotli et playwright)
-import os, sys, tempfile
-ICI=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,ICI); sys.dont_write_bytecode=True
-from textes import EPISODES, IMAGES
+import functools, http.server, os, sys, threading
+ICI = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.dirname(ICI); sys.path.insert(0, ICI); sys.dont_write_bytecode = True
+from scenes import S, calques, variables
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 from playwright.sync_api import sync_playwright
-S=os.path.dirname(ICI)+'/'
-f=instancer.instantiateVariableFont(TTFont(S+'polices/bodoni.woff2'),{'wght':600})
-gs=f.getGlyphSet(); g=gs[f.getBestCmap()[ord('B')]]
-bp=BoundsPen(gs); g.draw(bp); x0,y0,x1,y1=bp.bounds
-k=44/(y1-y0); pen=SVGPathPen(gs,ntos=lambda v:f'{v:.1f}'.rstrip('0').rstrip('.')); g.draw(TransformPen(pen,(k,0,0,-k,32-k*(x0+x1)/2,32+k*(y0+y1)/2)))
-svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#a9c4e8" d="M0 0h64v64H0z"/><path fill="#9d1239" d="{pen.getCommands()}"/></svg>'
-open(S+'icone.svg','w').write(svg)
 
-base='''<meta charset=utf-8><base href="file://%s"><link rel=stylesheet href=style.css><style>
-html,body{width:1200px;height:630px;overflow:hidden;background:#a9c4e8;color:#171b26}
-.cadre{position:relative;width:1200px;height:492px;overflow:hidden;background:#a9c4e8}
-.cadre>img{position:absolute;inset:0;width:1200px;height:492px;object-fit:cover;max-width:none}
-.encre>img{mix-blend-mode:multiply}
-.pied{position:absolute;left:0;right:0;bottom:0;height:138px;background:#1d2c50;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 44px}
-.pied p{margin:0;font:italic 500 34px/1.1 Bodoni}.pied p,.pied b{white-space:nowrap}.pied b{display:block;font:500 56px/1 Bodoni;margin-top:8px}
-.pied img{width:240px;height:auto;flex:none;max-width:none}
-</style>''' % S
-PIED=lambda haut,bas: f'<div class=pied><p>{haut}<b>{bas}</b></p><img src="images/logo.webp"></div>'
+f = instancer.instantiateVariableFont(TTFont(SITE + '/polices/bodoni.woff2'), {'wght': 700})
+gs = f.getGlyphSet(); g = gs[f.getBestCmap()[ord('B')]]
+bp = BoundsPen(gs); g.draw(bp); x0, y0, x1, y1 = bp.bounds
+k = 44 / (y1 - y0); pen = SVGPathPen(gs, ntos=lambda v: f'{v:.1f}'.rstrip('0').rstrip('.')); g.draw(TransformPen(pen, (k, 0, 0, -k, 32 - k * (x0 + x1) / 2, 32 + k * (y0 + y1) / 2)))
+svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="{S["accueil"]["fond"]}" d="M0 0h64v64H0z"/><path fill="#17233f" d="{pen.getCommands()}"/></svg>'
+open(SITE + '/icone.svg', 'w').write(svg)
+
+
+class Muet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Muet, directory=SITE)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+base = f'http://127.0.0.1:{srv.server_port}/'
+
 # Facebook écrit le titre de la page sous l'image : l'image ne le répète pas
-def episode(e):
-    img=e['img']; sorte=IMAGES[img][2]
-    pos={'mesage':'50% 4%','premol-1835':'50% 45%','sechilienne-1902':'50% 16%','briancon-1835':'50% 20%','laffrey':'50% 45%','boilly-1803':'50% 85%','chateau-duchemin':'50% 30%','fusees-1827':'50% 100%'}.get(img,'50% 60%')
-    return base+f'<div class="cadre {sorte}"><img src="images/{img}.jpg" style="object-position:{pos}"></div>'+PIED('Le feuilleton de','Basile Bonnardon')
-pages={e['id']:episode(e) for e in EPISODES}
-pages['accueil']=base+'<div class="cadre encre"><img src="images/vizille-1835.jpg" style="object-position:50% 34%"></div>'+PIED('Vizille, 1786-1863','Chirurgien de la Grande Armée')
-pages['sa-vie']=base+'''<div class="cadre" style="display:grid;grid-template-columns:1fr 560px"><div style="padding:0 20px 0 44px;align-self:center;white-space:nowrap;font:500 47px/1.5 Bodoni">Apprenti graveur<br>Étudiant à Paris<br>Chirurgien militaire<br>Médecin à Vizille<br>Premier adjoint au maire</div><img src="images/portrait.jpg" style="position:static;width:560px;height:492px;object-position:50% 12%"></div>'''+PIED('De la Révolution','au Second Empire')
-pages['le-livre']=base+'''<div class="cadre"><img src="images/couverture.jpg" style="inset:auto;left:44px;top:30px;width:326px;height:462px;object-position:50% 0"><div style="position:absolute;left:430px;right:44px;top:96px;font:500 64px/1.28 Bodoni">Près de 280 pages<br>au format A4,<br>abondamment illustrées</div></div>'''+PIED('À la permanence ou par la poste','30 €')
+SERIE = (['Le feuilleton', 'de Basile', 'Bonnardon'], 5.58)
+TEXTES = {'accueil': (['Chirurgien', 'de la Grande', 'Armée'], 5.6), 'vie': (['De la Révolution', 'au Second', 'Empire'], 7.1), 'livre': (['Près de', '280 pages,', '30 €'], 4.7)}
+CSS = '''html,body{width:1200px;height:630px;overflow:hidden}
+.scene{height:534px;min-height:0;--w:min(var(--v),534px/var(--p));--bord:44px;--taille:min(118px,(1200px - 44px - var(--w)*(1 - var(--o)))/var(--em));padding-inline:44px}
+.titre{padding-top:30px}
+.pied{position:absolute;z-index:6;left:0;right:0;bottom:0;height:96px;background:#17233f}
+.pied .l{position:absolute;left:44px;top:10px;height:76px;width:auto;max-width:none}
+.pied .v{position:absolute;right:40px;bottom:12px;height:158px;width:auto;max-width:none;filter:drop-shadow(0 8px 12px #0008)}'''
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='chrome',args=['--allow-file-access-from-files'])
-    pg=b.new_page(viewport={'width':1200,'height':630})
-    for n,h in pages.items():
-        tmp=os.path.join(tempfile.gettempdir(),'apercu.html'); open(tmp,'w').write('<!doctype html>'+h); pg.goto('file://'+tmp); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(250)
-        pg.screenshot(path=S+f'partage/{n}.jpg',type='jpeg',quality=84)
-    pg.set_viewport_size({'width':180,'height':180}); pg.set_content(f'<style>body{{margin:0}}svg{{display:block;width:180px;height:180px}}</style>{svg}'); pg.screenshot(path=S+'icone.png')
+    b = p.chromium.launch(channel='chrome'); pg = b.new_page(viewport={'width': 1200, 'height': 630}, reduced_motion='reduce')
+    for i in S:
+        nom = {'vie': 'sa-vie', 'livre': 'le-livre'}.get(i, i); texte, em = TEXTES.get(i, SERIE)
+        livre = '' if i == 'livre' else '<img class="v" src="images/objets/livre.webp">'
+        pg.goto(base + 'index.html')
+        pg.set_content(f'<!doctype html><base href="{base}"><link rel="stylesheet" href="style.css"><style>{CSS}</style><section class="scene {"portrait" if i == "vie" else ""}" style="{variables(i, base)};--em:{em};--o:{S[i]["large"][0] - .02 if i in TEXTES else min(S[i]["large"][0] - .02, .1)};{"--em:5.19" if i not in TEXTES else ""}">'
+                       f'<div class="titre"><h1>{"".join("<span>" + l + "</span>" for l in texte)}</h1></div>{calques(i)}</section><div class="pied"><img class="l" src="images/logo-lettres.webp">{livre}</div>')
+        pg.wait_for_load_state('networkidle'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(150)
+        pg.screenshot(path=f'{SITE}/partage/{nom}.jpg', type='jpeg', quality=85)
+    pg.set_viewport_size({'width': 180, 'height': 180}); pg.set_content(f'<style>body{{margin:0}}svg{{display:block;width:180px;height:180px}}</style>{svg}'); pg.screenshot(path=SITE + '/icone.png')
     b.close()
