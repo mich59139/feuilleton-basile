@@ -23,22 +23,23 @@ class Muet(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Muet, directory=SITE)); threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{srv.server_port}/'
 
-# Facebook écrit le titre de la page sous l'image : l'image ne le répète pas
+# Facebook écrit le titre de la page sous l'image : l'image ne le répète pas.
+# Quand une image change, il faut changer son nom, car Facebook garde longtemps l'ancienne.
 SERIE = (['Le feuilleton', 'de Basile', 'Bonnardon'], 5.58)
-TEXTES = {'accueil': (['Chirurgien', 'de la Grande', 'Armée'], 5.6), 'vie': (['De la Révolution', 'au Second', 'Empire'], 7.1), 'livre': (['Près de', '280 pages,', '30 €'], 4.7)}
+TEXTES = {'vie': (['De la Révolution', 'au Second', 'Empire'], 7.1), 'livre': (['Près de', '280 pages,', '30 €'], 4.7)}
 CSS = '''html,body{width:1200px;height:630px;overflow:hidden}
 .scene{height:534px;min-height:0;--w:min(var(--v),534px/var(--p));--bord:44px;--taille:min(118px,(1200px - 44px - var(--w)*(1 - var(--o)))/var(--em));padding-inline:44px}
-.titre{padding-top:30px}
+.titre{padding-top:30px}.accueil .titre{padding-top:92px}
 .pied{position:absolute;z-index:6;left:0;right:0;bottom:0;height:96px;background:#17233f}
 .pied .l{position:absolute;left:44px;top:10px;height:76px;width:auto;max-width:none}
 .pied .v{position:absolute;right:40px;bottom:12px;height:158px;width:auto;max-width:none;filter:drop-shadow(0 8px 12px #0008)}'''
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome'); pg = b.new_page(viewport={'width': 1200, 'height': 630}, reduced_motion='reduce')
     for i in S:
-        nom = {'vie': 'sa-vie', 'livre': 'le-livre'}.get(i, i); texte, em = TEXTES.get(i, SERIE)
+        nom = {'accueil': 'premiere-page', 'vie': 'sa-vie', 'livre': 'le-livre'}.get(i, i); texte, em = TEXTES.get(i, SERIE)
         livre = '' if i == 'livre' else '<img class="v" src="images/objets/livre.webp">'
         pg.goto(base + 'index.html')
-        pg.set_content(f'<!doctype html><base href="{base}"><link rel="stylesheet" href="style.css"><style>{CSS}</style><section class="scene {"portrait" if i == "vie" else ""}" style="{variables(i, base)};--em:{em};--o:{S[i]["large"][0] - .02 if i in TEXTES else min(S[i]["large"][0] - .02, .1)};{"--em:5.19" if i not in TEXTES else ""}">'
+        pg.set_content(f'<!doctype html><base href="{base}"><link rel="stylesheet" href="style.css"><style>{CSS}</style><section class="scene {"portrait" if i == "vie" else i}" style="{variables(i, base)};--em:{em};--o:{S[i]["large"][0] - .02 if i in TEXTES else min(S[i]["large"][0] - .02, .1)};{"--em:5.19" if i not in TEXTES else ""}">'
                        f'<div class="titre"><h1>{"".join("<span>" + l + "</span>" for l in texte)}</h1></div>{calques(i)}</section><div class="pied"><img class="l" src="images/logo-lettres.webp">{livre}</div>')
         pg.wait_for_load_state('networkidle'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(150)
         pg.screenshot(path=f'{SITE}/partage/{nom}.jpg', type='jpeg', quality=85)

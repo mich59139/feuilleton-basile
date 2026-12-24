@@ -97,7 +97,7 @@ def logo(racine=''):
     return f'<span><img src="{racine}images/logo-lettres.webp" width="{LOGO_L}" height="{LOGO_H}" alt="Les Amis de l’Histoire du Pays Vizillois"></span>'
 
 
-def page(fichier, titre, description, contenu, onglet='', partage='accueil', alt_partage='', sorte='website', titre_partage=None, appel=True, racine='', marque=True, i=None):
+def page(fichier, titre, description, contenu, onglet='', partage='premiere-page', alt_partage='', sorte='website', titre_partage=None, appel=True, racine='', marque=True, i=None):
     adresse = ADRESSE + ('' if fichier == 'index.html' else fichier)
     onglets = ''.join(f'<a href="{racine}{f}"{" aria-current=" + chr(34) + "page" + chr(34) if o == onglet else ""}>{t}</a>'
                       for o, f, t in (('episodes', 'index.html', 'Les épisodes'), ('vie', 'sa-vie.html', 'Sa vie'), ('livre', 'le-livre.html', 'Le livre')))
@@ -199,7 +199,7 @@ for(const b of boutons)b.addEventListener('click',()=>{{
 }});
 }}
 </script>'''
-pages['index.html'] = page('index.html', NOM, accroche, accueil, 'episodes', 'accueil', S['accueil']['leg'], marque=False, i='accueil')
+pages['index.html'] = page('index.html', NOM, accroche, accueil, 'episodes', alt_partage='Le feuilleton de Basile Bonnardon : son portrait veille sur Vizille.', titre_partage="Les mémoires d'un médecin vizillois, chirurgien de la Grande Armée", marque=False, i='accueil')
 
 # ---- Sa vie : en couleur, les dates déjà racontées dans le feuilleton
 def date(a, txt, l):
@@ -240,7 +240,7 @@ pages['mentions-legales.html'] = page('mentions-legales.html', 'Mentions légale
 <section><h2>Données personnelles</h2><p>{typo("Ce site ne dépose aucun cookie, ne mesure pas sa fréquentation et ne contient aucun formulaire. Pour des raisons de sécurité, l'hébergeur enregistre l'adresse IP des visiteurs.")}</p></section>
 <section><h2>Textes</h2><p>{typo("Les épisodes sont rédigés d'après <cite>Les mémoires de Basile Bonnardon</cite>, publiés en 2015 par l'association. La transcription et les explications sont de Pierre Causse et Robert Aillaud.")}</p></section>
 </div>
-<h2 class="rubrique">Crédits des images</h2><ul class="credits">{credits}</ul></div>''', '', 'accueil', S['accueil']['leg'])
+<h2 class="rubrique">Crédits des images</h2><ul class="credits">{credits}</ul></div>''', '', alt_partage=S['accueil']['leg'])
 
 # ---- Page introuvable
 page('404.html', 'Page introuvable', '', f'''<div class="bande mentions"><h1>Cette page n’existe pas</h1><p class="chapeau">L’adresse est peut-être incomplète ou la page a changé de nom.</p><p><a class="bouton" href="{ADRESSE}">Voir tous les épisodes</a></p></div>''', racine=ADRESSE)
