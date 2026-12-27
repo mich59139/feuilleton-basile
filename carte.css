@@ -1,0 +1,108 @@
+/* Cartes d'époque : le dessin des routes et des lieux, puis la page de la carte complète */
+:root{--fonds:#eee4cf}
+.carte{position:relative;overflow:hidden;background:var(--fonds);color:#17233f;--nuit:#17233f}
+.carte .fond{position:absolute;inset:0;background:none;font:inherit;outline-offset:-3px;transition:opacity .24s}
+.carte.voile .fond,.carte.voile .sur{opacity:0}
+.carte .leaflet-tile{mix-blend-mode:normal!important}
+.sur{position:absolute;inset:0;z-index:500;pointer-events:none;transition:opacity .24s}
+.sur svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sur path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.passe{stroke:#17233f;stroke-width:3.4;stroke-dasharray:.1 8.5}
+.bord{stroke:#fff;stroke-width:11}
+.trait{stroke:#17233f;stroke-width:7.4}
+.vif{stroke:var(--f);stroke-width:3.6}
+.sur circle{fill:#fff;stroke:#17233f;stroke-width:4}
+.noms>*{position:absolute;left:0;top:0;opacity:0;will-change:transform}
+.pret .noms>*{opacity:1;transition:opacity .35s}
+.nom{white-space:nowrap;background:#fff;color:#17233f;padding:3px 10px 4px;font-size:16px;line-height:1.3;font-weight:560;box-shadow:0 1px 6px #17233f59}
+.nom.vif{background:var(--f);color:var(--e);font:700 27px/1 Bodoni,"Bodoni 72",Didot,Georgia,serif;letter-spacing:-.015em;padding:7px 13px 9px;z-index:2}
+.point{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3.5px solid #17233f}
+.point.vif{width:24px;height:24px;margin:-12px 0 0 -12px;border-width:5px;background:var(--f)}
+.objet{z-index:1;filter:drop-shadow(0 7px 7px #17233f66)}
+.zoom{position:absolute;right:12px;bottom:12px;z-index:600;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border:0;background:var(--nuit);color:#fff;font:400 26px/1 Literata,Georgia,serif;cursor:pointer}
+.zoom button:hover{background:#2b3c66}
+.toute{position:absolute;right:12px;top:12px;z-index:600;display:flex;align-items:center;min-height:44px;padding:4px 15px;background:var(--nuit);color:#fff;font-size:16px;font-weight:560;text-decoration:none}
+.toute:hover{text-decoration:underline;text-decoration-thickness:2px}
+.source{position:absolute;left:0;bottom:0;z-index:600;margin:0;max-width:calc(100% - 76px);padding:4px 11px 5px;background:#eee4cfe6;color:#17233f;font-size:14px;line-height:1.35}
+.source span{color:inherit}
+
+@media(max-width:900px){
+.nom{font-size:14px;padding:2px 7px 3px}.nom.vif{font-size:20px;padding:5px 9px 6px}
+.point{width:12px;height:12px;margin:-6px 0 0 -6px;border-width:3px}.point.vif{width:20px;height:20px;margin:-10px 0 0 -10px;border-width:4px}
+.bord{stroke-width:9}.trait{stroke-width:6}.vif{stroke-width:2.8}
+.toute{right:8px;top:8px;min-height:36px;padding:2px 11px;font-size:14px}
+.source{max-width:100%;padding:2px 8px 3px;font-size:12px}.source span:not(.du){display:none}
+}
+
+/* la carte complète : la carte et son panneau */
+.atlas{display:grid;grid-template-columns:clamp(380px,31vw,500px) minmax(0,1fr);height:calc(100vh - 88px);height:calc(100svh - 88px);min-height:620px}
+.atlas>.carte{order:2}
+.panneau{overflow:auto;position:relative}
+.choix{padding:clamp(18px,1.9vw,34px) clamp(22px,2.2vw,36px) 24px var(--bord)}
+.choix h1{font-size:clamp(50px,5vw,82px);line-height:.88;letter-spacing:-.03em}
+.choix .chapeau{margin:12px 0 18px;font-size:18px}
+.choix .note{margin:14px 0 0;font-size:15px;line-height:1.4;color:var(--doux)}
+.choix h2{font:560 16px/1.3 Literata,Georgia,serif;letter-spacing:0;color:var(--doux);margin:16px 0 8px}
+.liste-parcours{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.liste-parcours button{display:block;width:100%;padding:0 0 11px;border:0;background:var(--nuit);color:#fff;font:16px/1.35 Literata,Georgia,serif;text-align:left;cursor:pointer}
+.liste-parcours button>i{display:flex;height:10px;margin-bottom:10px}
+.liste-parcours i i{flex:1}
+.liste-parcours b{display:block;padding-inline:16px;font:700 27px/1.02 Bodoni,"Bodoni 72",Didot,Georgia,serif;letter-spacing:-.018em}
+.liste-parcours span{display:block;padding:5px 16px 0;opacity:.86}
+.liste-parcours button:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+.liste-cartes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.liste-cartes button{min-height:44px;padding:4px 12px;border:1px solid var(--filet);background:none;color:inherit;font:16px/1.2 Literata,Georgia,serif;text-align:left;cursor:pointer}
+.liste-cartes button:hover{border-color:currentColor}
+.liste-cartes button[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:var(--papier)}
+.panneau .etape{position:relative;display:flex;flex-direction:column;min-height:100%;padding:16px clamp(22px,2.2vw,36px) 22px var(--bord);background:var(--f);color:var(--e);overflow:hidden;transition:background-color .7s}
+.haut{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.haut p{margin:0;font-size:16px;line-height:1.3;font-weight:560}
+.haut button{flex:none;min-height:44px;padding:0;border:0;background:none;color:inherit;font:16px/1.3 Literata,Georgia,serif;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.grand-objet{flex:1 1 0;min-height:120px;height:0;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%;margin:6px 0 20px;filter:drop-shadow(0 10px 10px #17233f40)}
+.dire .quand{margin:0 0 8px;font-weight:560;font-size:17px;line-height:1.3}
+.dire h2{font-size:clamp(38px,3.5vw,58px);line-height:.93;letter-spacing:-.026em;outline:0}
+.dire h2+p{margin:14px 0 12px;font-size:clamp(17px,1.25vw,20px);line-height:1.5}
+.lire{display:inline-flex;align-items:center;min-height:44px;font-weight:560;text-decoration-thickness:2px}
+.bas{margin-top:16px}
+.bas p{margin:0 0 8px;font-size:16px;line-height:1.3}
+.avance{display:flex;gap:4px;margin-bottom:14px}
+.avance i{flex:1;height:6px;background:currentColor;opacity:.26;transition:opacity .4s}
+.avance .fait{opacity:1}
+.marche{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.marche button{min-height:52px;border:2px solid var(--nuit);background:none;color:inherit;font:560 17px/1.2 Literata,Georgia,serif;cursor:pointer}
+.marche .avant{border-color:currentColor}
+.marche .apres{background:var(--nuit);color:#fff}
+.marche button:hover{text-decoration:underline;text-decoration-thickness:2px}
+.marche button:disabled{opacity:.35;cursor:default;text-decoration:none}
+/* les objets épinglés */
+.fil{fill:none;stroke:#17233f;stroke-width:2.2}
+.epingles{position:absolute;inset:0}
+.epingle{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;color:var(--e,#fff);text-decoration:none;border:0;background:none;padding:0}
+.epingle img{position:absolute;left:0;bottom:36px;translate:-50% 0;max-width:none;filter:drop-shadow(0 5px 5px #17233f66);transition:scale .3s cubic-bezier(.2,1.4,.4,1);transform-origin:50% 100%;pointer-events:auto}
+.epingle span{position:absolute;left:0;bottom:9px;translate:-50% 0;padding:4px 10px 5px;background:var(--f,#17233f);font:560 15px/1.25 Literata,Georgia,serif;white-space:nowrap;box-shadow:0 1px 6px #17233f59;pointer-events:auto}
+.epingle span::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--f,#17233f);border-bottom:0}
+.epingle b{display:none}.epingle em{font-style:normal}.epingle u{display:none;text-decoration:none}
+.epingle:hover,.epingle:focus-visible{z-index:5}
+.epingle:hover img{scale:1.13}
+.epingle:hover u,.epingle:focus-visible u{display:inline}
+.epingle:focus-visible{outline:0}.epingle:focus-visible span{outline:3px solid #17233f;outline-offset:2px}
+@media(max-width:900px){
+.atlas{display:block;height:auto;min-height:0}
+.atlas>.carte{height:52vh;height:52svh}
+.panneau{overflow:visible}
+.choix{padding:24px 20px 40px}.choix h1{font-size:62px}
+.en-parcours .barre{display:none}
+.en-parcours .atlas>.carte{height:36vh;height:36svh}
+.en-parcours .atlas .zoom{display:none}
+.panneau .etape{padding:2px 20px 0;min-height:64vh;min-height:64svh;overflow:visible}
+.panneau .bas{position:sticky;bottom:0;margin-inline:-20px;padding:10px 20px 14px;background:var(--f);transition:background-color .7s}
+.grand-objet{position:absolute;right:14px;top:50px;height:84px;min-height:0;max-width:38%;margin:0;object-position:100% 0;opacity:.96}
+.dire{flex:1}.dire .quand{padding-right:40%}.dire h2{font-size:34px;padding-right:32%}
+.atlas .zoom{bottom:34px}
+}
+.petit .epingle img,.petit .epingle em,.petit .epingle u{display:none!important}
+.petit .epingle b{display:block;min-width:14px;text-align:center;font:700 18px/1 Bodoni,Didot,Georgia,serif}
+.petit .epingle span{padding:4px 6px 6px}
+@media(min-width:600px) and (max-width:900px){.grand-objet{height:30svh;max-width:36%;right:24px}.dire,.haut p{max-width:58%}.dire .quand,.dire h2{padding-right:0}.dire h2{font-size:46px}.dire h2+p{font-size:19px}}
+.sans-carte .atlas{display:block;height:auto}.sans-carte .atlas>.carte,.sans-carte .morceau{display:none}

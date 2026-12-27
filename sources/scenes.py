@@ -58,7 +58,9 @@ S = {
 }
 # proportions (hauteur / largeur) des objets, pour réserver la place au-dessus du paysage
 OBJETS = {'traineau': 573/1400, 'pain': 813/845, 'livre': 1050/764, 'bicorne': 878/900, 'mousquetaire': 1172/760, 'berceau': 723/900, 'nautile': 841/900, 'fauteuil': 1000/640, 'roussette': 384/1100, 'chauve1': 405/900, 'chauve2': 353/800,
-          'barometre': 1454/400, 'diligence': 428/1300, 'dindon': 995/1100, 'bombe': 889/760, 'portrait': 1054/960}
+          'barometre': 1454/400, 'diligence': 428/1300, 'dindon': 995/1100, 'bombe': 889/760, 'portrait': 1054/960,
+          'montre': 1280/1029, 'hibou': 964/724, 'pistolets': 581/950, 'necessaire': 1206/921, 'piano': 1280/1117, 'chocolat': 994/1191, 'croix': 1222/574, 'pot': 1170/748, 'vaccin': 719/720, 'ecu': 1128/1129,
+          'danseur': 1300/829, 'danseuse': 1300/811}
 
 
 def calques(i, racine='', attr=''):
