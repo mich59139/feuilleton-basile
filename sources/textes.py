@@ -9,6 +9,8 @@ IMAGES = {
  'boilly-1803': ("L'arrivée d'une diligence à Paris, dans la cour des Messageries.", "Tableau de Louis-Léopold Boilly, 1803, musée du Louvre", '', 1196, 684),
  'table-1615': ("Une table bien garnie, d'où vient le pain de l'affiche.", "Floris van Dijck, « Nature morte aux fromages », vers 1615, Rijksmuseum, Amsterdam", '', 1200, 888),
  'fusees-1827': ("Tir de fusées à la Congreve depuis des chaloupes.", "Planche de William Congreve, Londres, 1827", '', 1164, 576),
+ 'lafontaine-1797': ("Le docteur Lafontaine en habit bleu et la dame au ruban rose, sans doute son épouse, en 1797.", "Kazimierz Wojniakowski, « Réunion dans un parc », détail, musée national de Varsovie", '', 1200, 1015),
+ 'varsovie-1804': ("Varsovie en 1804. Au loin, un pont de bateaux traverse la Vistule. Imprimée en négatif, cette vue d'été est devenue la nuit d'hiver de l'affiche.", "Aquarelle de Zygmunt Vogel, musée national de Varsovie", '', 1200, 869),
 }
 
 EPISODES = [
@@ -189,6 +191,27 @@ Ils ont droit à des rations, mais personne n'écoute leurs réclamations. Penda
 [[table-1615]]
 À Varsovie enfin, l'estomac se remplit, mais les yeux ont encore faim. « J'étais comme un idiot fixé devant la boutique des boulangers ou des pâtissiers », avoue Basile.""",
   suite="À Varsovie, ce « pauvre sous-aide », comme il se nomme lui-même, devient chef de service avec environ six cents malades à soigner."),
+ dict(id='episode-12', rang='Épisode 12', titre='Un hiver à Varsovie', date='27 décembre 2026',
+  resume="Six cents malades, une virtuose au piano et des promenades en traîneau par 27 degrés au-dessous de zéro.",
+  quand='1807-1808', ou='Varsovie', avec_='M. et Mme Fontaine', lieux=['Varsovie'],
+  texte="""Hiver 1807-1808, autour de Varsovie. Le thermomètre est descendu à vingt-sept degrés au-dessous de zéro. À la lueur des torches, les traîneaux partent au galop dans la nuit.
+« C'est l'époque qui offre le plus de plaisir », écrira Basile Bonnardon, qui a vingt et un ans cet hiver-là.
+## Six cents malades
+Il est arrivé au printemps, malade et à bout de forces. Les principaux palais de la ville servaient alors d'hôpitaux et les médecins du pays ne suffisaient plus. Le jeune chirurgien a été affecté à l'hôpital de l'Enfant-Jésus, tenu par des religieuses dont plusieurs parlent parfaitement le français. Environ six cents soldats, fiévreux ou galeux, l'y attendaient.
+Les besoins de la guerre ont fait de lui le chef du service. Ses subordonnés sont pourtant des médecins de la ville, professeurs à la faculté. Lui qui se juge « dépourvu de connaissances convenables » cherche à s'effacer et à profiter de leur savoir.
+## Le piano de Mme Fontaine
+M. Fontaine, médecin en chef de l'hôpital et l'un des plus savants de Pologne, tient à loger le jeune Vizillois chez lui. La maison a son équipage et de nombreux domestiques en livrée. Mme Fontaine, une quarantaine d'années, parle couramment sept à huit langues et joue du piano en virtuose. « Sa mélodie était parfois si attendrissante qu'elle me faisait répandre des larmes », se souvient Basile.
+Au bout de quatre mois, gêné par son manque d'éducation au milieu de tout ce beau monde, il demande un autre logement. Son hôte l'adresse à l'hôtel de la principale loge maçonnique, tenu par un Wurtembergeois. Il y passera huit mois, traité « comme un des enfants de la famille », sans cesser de dîner chez les Fontaine et de fréquenter leur salon.
+## Qui était M. Fontaine ?
+Les mémoires ne donnent que ce nom. Il s'agit très probablement de <a href="https://fr.wikipedia.org/wiki/Franz_Leopold_Lafontaine">Franz Leopold Lafontaine</a>, ancien médecin du dernier roi de Pologne, qui organisa à Varsovie des hôpitaux pour l'armée française. Sa réputation, l'âge de son épouse et son appartenance à la franc-maçonnerie concordent avec le récit.
+[[lafontaine-1797]]
+Julie, la petite-fille du docteur, née à Varsovie en 1825, devint princesse de Battenberg. Elle est l'arrière-grand-mère du prince Philip, père du roi Charles III. Basile Bonnardon aurait donc dîné chez des ancêtres du souverain britannique.
+## Les plaisirs de l'hiver
+Le grand froid dure trois mois. L'air est pur et, pour qui sait se couvrir, le traîneau raccourcit toutes les distances. Les chevaux sont toujours lancés au grand galop. Une simple boussole indique la direction et seuls les bois obligent à faire un détour.
+[[varsovie-1804]]
+À Varsovie, les familles nobles se font un devoir de recevoir les Français. Elles donnent des bals, où se succèdent mazurkas et valses, ainsi que ces promenades nocturnes en traîneau. Les dames y prennent des glaces au punch et au rhum, ce qui étonne beaucoup le Vizillois.
+La bonne société se retrouve également dans les salons des pâtissiers, des Suisses italiens pour la plupart, autour d'une tasse de chocolat. Basile n'en est plus réduit à regarder la vitrine.""",
+  suite="Basile achète un jeune cheval polonais, vif et très joli, qu'il espère ramener à Vizille."),
 ]
 
 VIE = [

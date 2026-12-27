@@ -49,6 +49,11 @@ sup{line-height:0;font-size:.7em}
 .ciel,.devant{inset:0;background:var(--vue) 0 0/100% 100% no-repeat}
 .ciel{z-index:1;mix-blend-mode:multiply;-webkit-mask:linear-gradient(transparent,#000 34%),linear-gradient(90deg,transparent 1%,#0001 8%,#0004 16%,#0009 25%,#000d 34%,#000 44%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 34%),linear-gradient(90deg,transparent 1%,#0001 8%,#0004 16%,#0009 25%,#000d 34%,#000 44%);mask-composite:intersect}
 .devant{z-index:4;pointer-events:none;background-color:var(--f);background-blend-mode:multiply;-webkit-mask:var(--masque) 0 0/100% 100%,linear-gradient(90deg,transparent 1%,#0001 5%,#0005 10%,#000b 15%,#000 21%);-webkit-mask-composite:source-in;mask:var(--masque) 0 0/100% 100%,linear-gradient(90deg,transparent 1%,#0001 5%,#0005 10%,#000b 15%,#000 21%);mask-composite:intersect}
+.nuit .ciel{mix-blend-mode:screen}
+.nuit .devant{background-blend-mode:screen}
+.neige{z-index:4;inset:-80% 0 0 -60%;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent 35%,#000 52%);mask:linear-gradient(90deg,transparent 35%,#000 52%)}
+.neige::before,.neige::after{--g:360px;content:"";position:absolute;inset:calc(var(--g)*-3) 0 0;background:url(images/scenes/neige.webp) 0 0/var(--g)}
+.neige::after{background-size:calc(var(--g)*1.5);background-position:calc(var(--g)*.36) calc(var(--g)*.2)}
 .obj{z-index:3;left:var(--A,var(--a));top:var(--B,var(--b));width:var(--C,var(--c));transform:rotate(var(--r,0deg))}
 .legende{margin-block:0;padding-top:11px;font-size:15px;line-height:1.45}
 .legende span,.legende span a{color:var(--doux)}
@@ -69,6 +74,8 @@ sup{line-height:0;font-size:.7em}
 .pays{grid-area:1/1/2/-1;right:auto;left:calc(50vw - var(--x)*var(--w))}
 .ciel{-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
 .devant{-webkit-mask:var(--masque) 0 0/100% 100%;mask:var(--masque) 0 0/100% 100%}
+.neige{inset:-80% 0 0;-webkit-mask:none;mask:none}
+.neige::before,.neige::after{--g:92vw}
 .obj{left:var(--a);top:var(--b);width:var(--c)}
 .suite,.accueil .suite{width:auto;padding:22px 20px 6px}
 .chapeau{font-size:20px}
@@ -219,6 +226,11 @@ footer a{display:flex;align-items:center;min-height:44px}
 @keyframes vole{0%{transform:translate(20%,-170%) rotate(0) scaleX(.5)}15%{transform:translate(16%,-140%) scaleX(1)}30%{transform:translate(12%,-105%) scaleX(.55)}45%{transform:translate(9%,-74%) scaleX(1)}60%{transform:translate(6%,-46%) scaleX(.6)}75%{transform:translate(4%,-22%) scaleX(1)}88%{transform:translate(1%,-6%) rotate(var(--r)) scaleX(.72)}}
 .o-diligence{animation:roulez 2.1s .1s cubic-bezier(.2,.75,.35,1) backwards}
 @keyframes roulez{from{transform:translateX(105%)}40%{transform:translate(38%,-1.6%) rotate(.6deg)}55%{transform:translate(20%,0) rotate(-.5deg)}70%{transform:translate(9%,-1.2%) rotate(.4deg)}}
+.o-traineau{animation:glisse 2.7s .15s cubic-bezier(.16,.68,.26,1) backwards}
+@keyframes glisse{from{transform:translate(82%,-22%) rotate(-7deg)}45%{transform:translate(17%,-4.5%) rotate(-2.5deg)}72%{transform:translate(3.5%,0) rotate(-.4deg)}}
+.neige::before{animation:neige 34s cubic-bezier(.3,.5,.55,1)}
+.neige::after{animation:neige 24s cubic-bezier(.3,.5,.55,1)}
+@keyframes neige{to{transform:translateY(calc(var(--g)*3))}}
 .logo span{animation:bascule 11s 2.5s ease-in-out infinite}
 .logo span::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(102deg,transparent 41%,#ffd37c 48%,#ffc24d 51%,transparent 58%) 95% 0/260% 100% no-repeat;-webkit-mask:url(images/logo-lettres.webp) 0 0/100% 100% no-repeat;mask:url(images/logo-lettres.webp) 0 0/100% 100% no-repeat;animation:reflet 11s 2.5s ease-in-out infinite}
 @keyframes reflet{0%{background-position:95% 0}15%,100%{background-position:5% 0}}

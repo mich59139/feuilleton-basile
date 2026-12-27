@@ -15,7 +15,8 @@ CSS = f'''*{{margin:0}}html,body{{background:transparent}}.v{{position:relative;
 .pays{{position:absolute;bottom:0;width:calc(var(--k)*{L}px);aspect-ratio:var(--l)/var(--h);left:calc({L // 2}px - var(--x)*var(--k)*{L}px)}}.pays>*{{position:absolute}}
 .ciel,.devant{{inset:0;background:var(--vue) 0 0/100% 100%}}.ciel{{mix-blend-mode:multiply;mask:linear-gradient(transparent,#000 34%)}}
 .devant{{background-color:var(--f);background-blend-mode:multiply;mask:var(--masque) 0 0/100% 100%}}.obj{{left:var(--a);top:var(--b);width:var(--c);transform:rotate(var(--r,0deg))}}
-.fond .v{{background:var(--f)}}.fond .obj,.fond .devant,.avant .ciel{{display:none}}'''
+.nuit .ciel{{mix-blend-mode:screen;mask:none}}.nuit .devant{{background-blend-mode:screen}}.neige{{inset:-80% 0 0;background:url({base}images/scenes/neige.webp) 0 0/620px,url({base}images/scenes/neige.webp) 210px 130px/980px}}
+.fond .v{{background:var(--f)}}.fond .obj,.fond .devant,.fond .neige,.avant .ciel{{display:none}}'''
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome'); g = b.new_page(viewport={'width': L, 'height': H}, device_scale_factor=1)
     for i in [x for x in S if x not in ('accueil', 'vie', 'livre') and (len(sys.argv) < 2 or x in sys.argv[1:])]:

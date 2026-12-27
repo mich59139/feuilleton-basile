@@ -23,7 +23,7 @@ def typo(t):
         p = p.replace("'", '’')
         p = re.sub(r'« ', '«' + N, p); p = re.sub(r' »', N + '»', p)
         p = re.sub(r' ([;!?])', F + r'\1', p); p = re.sub(r' :', N + ':', p)
-        p = re.sub(r'\b(MM?\.) ', r'\1' + N, p)
+        p = re.sub(r'\b(MM?\.|Mme) ', r'\1' + N, p)
         p = re.sub(r'(\d) (h|€|francs|centimes|pages|ans|candidats|juillet|octobre|novembre|décembre)\b', r'\1' + N + r'\2', p)
         p = re.sub(r'(\d) €', r'\1' + N + '€', p)
         parts[i] = p

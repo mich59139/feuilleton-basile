@@ -1,5 +1,6 @@
 # Une scène par épisode : un paysage d'époque imprimé en noir sur une couleur, un objet du récit rendu géant,
 # puis le premier plan du paysage par-dessus l'objet.
+# nuit : le paysage est imprimé en négatif, en clair sur la couleur, et il neige
 # titre : lignes du titre, avec leur retrait (en em) ; corps : taille du titre pour une affiche large de 1080
 # pays : fichier de images/scenes, l et h ses dimensions ; objets : (fichier de images/objets, x, y, largeur, rotation), en pixels du paysage,
 #   avec au besoin une autre place (x, y, largeur) sur les écrans larges
@@ -51,9 +52,12 @@ S = {
  'episode-11': dict(titre=['Huit jours', ('sans pain', .58)], corps=212, fond='#a9c6da', encre='#17233f', pays='varsovie', l=2000, h=1120, objets=[('pain', 548, 133, 903, 0)], affiche=(1.333, .5), large=(.1, 4.68, 65),
   leg="Un pain en guise de soleil sur Varsovie.",
   cred="Vue d'optique du XVIII<sup>e</sup> siècle et détail d'un tableau de Floris van Dijck, vers 1615, " + RM),
+ 'episode-12': dict(titre=['Un hiver', ('à Varsovie', .1)], corps=205, fond='#1f5163', encre='#f6efe0', pays='varsovie-nuit', nuit=True, l=2000, h=1254, objets=[('traineau', 62, 306, 1195, 0, 108, 330, 1165)], affiche=(1.12, .4465), large=(.05, 4.72, 65),
+  leg="Un traîneau sort de Varsovie et file sur la Vistule gelée.",
+  cred="Aquarelle de Zygmunt Vogel, 1804, imprimée en négatif, musée national de Varsovie. Traîneau en papier découpé et colorié, vers 1800, " + RM),
 }
 # proportions (hauteur / largeur) des objets, pour réserver la place au-dessus du paysage
-OBJETS = {'pain': 813/845, 'livre': 1050/764, 'bicorne': 878/900, 'mousquetaire': 1172/760, 'berceau': 723/900, 'nautile': 841/900, 'fauteuil': 1000/640, 'roussette': 384/1100, 'chauve1': 405/900, 'chauve2': 353/800,
+OBJETS = {'traineau': 573/1400, 'pain': 813/845, 'livre': 1050/764, 'bicorne': 878/900, 'mousquetaire': 1172/760, 'berceau': 723/900, 'nautile': 841/900, 'fauteuil': 1000/640, 'roussette': 384/1100, 'chauve1': 405/900, 'chauve2': 353/800,
           'barometre': 1454/400, 'diligence': 428/1300, 'dindon': 995/1100, 'bombe': 889/760, 'portrait': 1054/960}
 
 
@@ -64,7 +68,7 @@ def calques(i, racine='', attr=''):
         X, Y, W = ailleurs or (x, y, w); pc = lambda v, d: f'{v / d * 100:.2f}%'.replace('.00%', '%')
         place = f'--a:{pc(x, l)};--b:{pc(y, h)};--c:{pc(w, l)};' + (f'--A:{pc(X, l)};--B:{pc(Y, h)};--C:{pc(W, l)};' if ailleurs else '') + (f'--r:{rot}deg;' if rot else '')
         o += f'<img class="obj o-{n}" src="{racine}images/objets/{n}.webp" alt="" style="{place[:-1]}"{attr}>'
-    return '<div class="pays">' + ('<i class="ciel"></i>' if s['pays'] else '') + o + ('<i class="devant"></i>' if s['pays'] else '') + '</div>'
+    return f'<div class="pays{" nuit" if s.get("nuit") else ""}">' + ('<i class="ciel"></i>' if s['pays'] else '') + o + ('<i class="devant"></i>' if s['pays'] else '') + ('<i class="neige"></i>' if s.get('nuit') else '') + '</div>'
 
 
 def variables(i, racine=''):
