@@ -138,6 +138,14 @@ a:hover>.mini{transform:rotate(-5deg) scale(1.08)}
 .avenir strong{font-size:clamp(50px,5vw,66px);line-height:.88;letter-spacing:-.028em}
 .avenir span{font-size:18px;line-height:1.5;margin-block:auto 14px}
 .cartes .avenir a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+/* la carte « À suivre » occupe la place qui reste au bout du mur d'affiches */
+@media(min-width:1360px){.avenir:nth-child(4n+1){grid-column:1/-1}.avenir:nth-child(4n+2){grid-column:span 3;aspect-ratio:3306/1204}.avenir:nth-child(4n+3){grid-column:span 2;aspect-ratio:2192/1204}}
+@media(min-width:861px) and (max-width:1359px){.avenir:nth-child(3n+1){grid-column:1/-1}.avenir:nth-child(3n+2){grid-column:span 2;aspect-ratio:2192/1204}}
+@media(min-width:521px) and (max-width:860px){.avenir:nth-child(2n+1){grid-column:1/-1}}
+@media(min-width:1360px){.avenir:nth-child(4n+1){aspect-ratio:auto;flex-direction:row;align-items:center;gap:20px 48px;padding:34px 38px}.avenir:nth-child(4n+1) strong{flex:none}.avenir:nth-child(4n+1)>span{margin:0;flex:1}}
+@media(min-width:861px) and (max-width:1359px){.avenir:nth-child(3n+1){aspect-ratio:auto;flex-direction:row;align-items:center;gap:20px 48px;padding:34px 38px}.avenir:nth-child(3n+1) strong{flex:none}.avenir:nth-child(3n+1)>span{margin:0;flex:1}}
+@media(min-width:521px) and (max-width:860px){.avenir:nth-child(2n+1){aspect-ratio:auto;gap:16px;padding:30px 34px}.avenir:nth-child(2n+1)>span{margin:0}}
+@media(max-width:520px){.avenir{aspect-ratio:auto;gap:18px}.avenir span{margin:0}}
 @media(max-width:860px){.liste .chef{grid-template-columns:1fr}.lieux{justify-content:flex-start}}
 
 /* sa vie, le livre, mentions */
@@ -149,6 +157,7 @@ a:hover>.mini{transform:rotate(-5deg) scale(1.08)}
 .vie b{font:700 clamp(58px,6vw,82px)/.82 Bodoni,Didot,Georgia,serif;letter-spacing:-.035em;font-variant-numeric:lining-nums}
 .vie span{margin-top:auto;padding-top:18px}
 .vie .grand{grid-column:span 2}
+.vie .plein{grid-column:1/-1}
 .vie .deuil{border:0;background:var(--nuit);color:#fff}
 .vie .grand[style]{border:0;background:var(--f);color:var(--e);padding:22px 48% 22px 24px}
 .vie .mini{position:absolute;right:4%;top:50%;translate:0 -50%;width:42%;height:82%;max-height:none}

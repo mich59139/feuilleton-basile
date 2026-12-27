@@ -175,7 +175,7 @@ for i, e in enumerate(EPISODES):
                         e['rang'] + ' : ' + e['titre'], i=e['id'])
 
 # ---- Accueil
-ordre = ['Vizille', 'Vaulnaveys', 'Notre-Dame-de-Mésage', 'Laffrey', 'Séchilienne', 'Eybens', 'Grenoble', 'Paris', 'Boulogne-sur-Mer']
+ordre = ['Vizille', 'Vaulnaveys', 'Notre-Dame-de-Mésage', 'Laffrey', 'Séchilienne', 'Eybens', 'Grenoble', 'Paris', 'Boulogne-sur-Mer', 'Varsovie']
 assert set(ordre) == {l for e in EPISODES for l in e['lieux']}
 der = EPISODES[-1]
 cartes = ''.join(f'''
@@ -206,7 +206,7 @@ pages['index.html'] = page('index.html', NOM, accroche, accueil, 'episodes', alt
 def date(a, txt, l):
     lien = f' <a href="{l}.html">{"Prologue" if l == "prologue" else "Se procurer le livre" if l == "le-livre" else "Épisode " + l.split("-")[1]}</a>' if l else ''
     s = S.get('livre' if l == 'le-livre' else l)
-    habit = f' class="grand" style="--f:{s["fond"]};--e:{s["encre"]}"' if s else ' class="grand deuil"' if a == '1863' else ''
+    habit = f' class="grand{" plein" if l == "le-livre" else ""}" style="--f:{s["fond"]};--e:{s["encre"]}"' if s else ' class="grand deuil"' if a == '1863' else ' class="grand"' if a == '1809' else ''
     return f'<li{habit}><b>{a}</b><span>{typo(txt)}{lien}</span>{objet("livre" if l == "le-livre" else l) if l else ""}</li>'
 vie = ''.join(date(*v) for v in VIE)
 chapeau_vie = "Fils d'un chirurgien de Vizille, apprenti graveur puis étudiant à Paris, il suivit la Grande Armée avant de devenir premier adjoint au maire et médecin respecté dans tout le pays vizillois."

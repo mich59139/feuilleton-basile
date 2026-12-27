@@ -7,6 +7,7 @@ IMAGES = {
  'chateau-duchemin': ("Un pavillon du château de Vizille, avant 1914.", 'Photographie d’Émile Duchemin. Source <a href="https://gallica.bnf.fr/ark:/12148/btv1b106678588">gallica.bnf.fr</a> / Bibliothèque nationale de France', 'encre', 1040, 806),
  'brocherie': ("La rue Brocherie aujourd'hui.", 'Photographie de <a href="https://commons.wikimedia.org/wiki/File:Rue_Brocherie.jpg">JPC38</a>, 2021,' + CC, '', 718, 660),
  'boilly-1803': ("L'arrivée d'une diligence à Paris, dans la cour des Messageries.", "Tableau de Louis-Léopold Boilly, 1803, musée du Louvre", '', 1196, 684),
+ 'table-1615': ("Une table bien garnie, d'où vient le pain de l'affiche.", "Floris van Dijck, « Nature morte aux fromages », vers 1615, Rijksmuseum, Amsterdam", '', 1200, 888),
  'fusees-1827': ("Tir de fusées à la Congreve depuis des chaloupes.", "Planche de William Congreve, Londres, 1827", '', 1164, 576),
 }
 
@@ -168,6 +169,26 @@ Les autres chirurgiens sont absents. Basile prépare de quoi secourir les bless�
 Basile se voit déjà décoré. Le lendemain matin, un aide de camp vient le chercher de la part du maréchal. Brune le reçoit en robe de chambre, le grand cordon de la Légion d'honneur passé par-dessus. Il l'envoie aussitôt à l'office, soigner son maître d'hôtel qui vient de se blesser à la main.
 « Mes illusions s'en allèrent en fumée », écrit Basile.""",
   suite="Mars 1807. Le jeune chirurgien est appelé au grand quartier général de la Grande Armée, à Thorn, en Pologne. Une insurrection a coupé la route."),
+
+ dict(id='episode-11', rang='Épisode 11', titre='Huit jours sans pain', date='27 décembre 2026',
+  resume="De Boulogne à Varsovie, une rencontre en patois, des livres abandonnés et huit jours sans un morceau de pain.",
+  quand='À partir de mars 1807', ou='De Boulogne à Varsovie', avec_='Amboise et Chaléon, de Vizille', lieux=['Varsovie'],
+  texte="""Printemps 1807, faubourgs de Varsovie. Un chirurgien de vingt ans reste planté devant la boutique d'un boulanger. Il a pourtant mangé à sa faim, mais il faut employer la force pour l'en éloigner.
+## La colonne de Mayence
+Partis de Boulogne le 5 mars, Basile Bonnardon et un chirurgien de marine ont choisi de gagner Mayence à pied, par étapes, pour mieux connaître le pays. Le voyage dure presque un mois, souvent sous la pluie.
+À Mayence, un nouvel ordre les attend : rejoindre sans tarder le grand quartier général de la Grande Armée, à Thorn, en Pologne. Une insurrection a coupé la route. Il faut patienter quatre jours, le temps de réunir une colonne de trois mille hommes avec deux canons. Beaucoup sont des conscrits tout juste habillés, qui pour la plupart ne savent pas tirer un coup de fusil. Par bonheur, la colonne ne rencontre aucun obstacle.
+À Francfort, le jeune homme s'offre une paire de pistolets et un nécessaire de campagne qui tient dans la poche : une cuillère démontable, un couteau, du fil, des boutons, un miroir et même un flacon d'eau de Cologne. Il gardera cet étui plus de quarante-cinq ans.
+## Du patois sur la route
+En chemin, les conscrits supplient les officiers de prendre leur sac sur la voiture. Basile s'en agace, quand une voix l'implore en patois des environs de Grenoble. Il répond dans la même langue. L'homme est de Vizille : il s'appelle Amboise et sa famille habite le hameau des Corniers.
+Amboise se hisse sur la voiture. Il a pour camarade un nommé Chaléon, en qui Basile reconnaît un voisin et un ami d'enfance. Jusqu'à Cassel, tous deux partagent la voiture, souvent le logement et la table.
+Chaléon est un garçon déluré, à qui le service militaire plaît beaucoup, mais il sait à peine lire. La recommandation de son ami lui vaut les galons de caporal, à titre provisoire. Près d'un demi-siècle plus tard, le vieux médecin écrira : « Sa famille ignore même encore ce qu'il est devenu. »
+## Douze jours de neige et de glace
+Passé Berlin, le pays devient plus triste à chaque étape. Basile arrive à Thorn fatigué et malade. Malgré ses protestations, il est séparé de ses camarades, qui partent pour l'avant-garde. Lui est envoyé à Varsovie, où affluent les malades et les blessés.
+Ils sont douze jeunes chirurgiens, conduits par un aide-major bien monté qui ne se soucie guère d'eux. Le trajet dure douze jours, par un temps affreux, dans un pays presque sans routes que la guerre vient de ravager. Ceux qui n'ont pas de cheval portent leurs affaires sur le dos. Basile avait conservé quelques livres pour s'instruire : il doit les abandonner en chemin, faute de trouver quelqu'un à qui les donner.
+Ils ont droit à des rations, mais personne n'écoute leurs réclamations. Pendant huit jours, ils ne trouvent pas un morceau de pain et vivent de quelques pommes de terre, achetées aux habitants avec le peu d'argent qui leur reste.
+[[table-1615]]
+À Varsovie enfin, l'estomac se remplit, mais les yeux ont encore faim. « J'étais comme un idiot fixé devant la boutique des boulangers ou des pâtissiers », avoue Basile.""",
+  suite="À Varsovie, ce « pauvre sous-aide », comme il se nomme lui-même, devient chef de service avec environ six cents malades à soigner."),
 ]
 
 VIE = [
@@ -175,7 +196,7 @@ VIE = [
  ('1800', "Mort de son père. Basile entre comme apprenti graveur à la manufacture du château.", 'episode-4'),
  ('1802', "Départ pour Paris, où il étudie la médecine pendant trois ans.", 'episode-8'),
  ('1806', "Chirurgien militaire, il connaît son premier bombardement à Boulogne-sur-Mer.", 'episode-10'),
- ('1807', "Il rejoint la Grande Armée en Pologne.", ''),
+ ('1807', "Il rejoint la Grande Armée en Pologne.", 'episode-11'),
  ('1809', "Essling puis Wagram.", ''),
  ('1812', "Mariage. Le repas de noces est servi dans une ferme de Notre-Dame-de-Mésage.", 'prologue'),
  ('1815', "Premier adjoint au maire et commandant de la garde nationale, il accueille Napoléon à l'entrée de Vizille.", ''),

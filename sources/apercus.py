@@ -1,5 +1,5 @@
 # Icône et images d'aperçu (1200 x 630) affichées par Facebook quand une adresse est partagée
-# Usage : python3 sources/apercus.py   (demande les modules fonttools, brotli et playwright)
+# Usage : python3 sources/apercus.py [épisode]   (demande les modules fonttools, brotli et playwright)
 import functools, http.server, os, sys, threading
 ICI = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.dirname(ICI); sys.path.insert(0, ICI); sys.dont_write_bytecode = True
 from scenes import S, calques, variables
@@ -35,7 +35,7 @@ CSS = '''html,body{width:1200px;height:630px;overflow:hidden}
 .pied .v{position:absolute;right:40px;bottom:12px;height:158px;width:auto;max-width:none;filter:drop-shadow(0 8px 12px #0008)}'''
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome'); pg = b.new_page(viewport={'width': 1200, 'height': 630}, reduced_motion='reduce')
-    for i in S:
+    for i in [x for x in S if len(sys.argv) < 2 or x in sys.argv[1:]]:
         nom = {'accueil': 'premiere-page', 'vie': 'sa-vie', 'livre': 'le-livre'}.get(i, i); texte, em = TEXTES.get(i, SERIE)
         livre = '' if i == 'livre' else '<img class="v" src="images/objets/livre.webp">'
         pg.goto(base + 'index.html')

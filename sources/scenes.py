@@ -47,9 +47,13 @@ S = {
  'episode-10': dict(titre=['Le baptême', 'du feu'], corps=184, fond='#c23f2b', encre='#f6efe0', pays='boulogne', l=2000, h=1392, objets=[('bombe', 735, 238, 640, 24)], affiche=(1.25, .5), large=(.35, 5.23, 66),
   leg="Une bombe sur le port de Boulogne-sur-Mer.",
   cred="Lithographie de Jean-Baptiste Arnout, 1847. Grenade du XVII<sup>e</sup> siècle, " + RM),
+
+ 'episode-11': dict(titre=['Huit jours', ('sans pain', .58)], corps=212, fond='#a9c6da', encre='#17233f', pays='varsovie', l=2000, h=1120, objets=[('pain', 548, 133, 903, 0)], affiche=(1.333, .5), large=(.1, 4.68, 65),
+  leg="Un pain en guise de soleil sur Varsovie.",
+  cred="Vue d'optique du XVIII<sup>e</sup> siècle et détail d'un tableau de Floris van Dijck, vers 1615, " + RM),
 }
 # proportions (hauteur / largeur) des objets, pour réserver la place au-dessus du paysage
-OBJETS = {'livre': 1050/764, 'bicorne': 878/900, 'mousquetaire': 1172/760, 'berceau': 723/900, 'nautile': 841/900, 'fauteuil': 1000/640, 'roussette': 384/1100, 'chauve1': 405/900, 'chauve2': 353/800,
+OBJETS = {'pain': 813/845, 'livre': 1050/764, 'bicorne': 878/900, 'mousquetaire': 1172/760, 'berceau': 723/900, 'nautile': 841/900, 'fauteuil': 1000/640, 'roussette': 384/1100, 'chauve1': 405/900, 'chauve2': 353/800,
           'barometre': 1454/400, 'diligence': 428/1300, 'dindon': 995/1100, 'bombe': 889/760, 'portrait': 1054/960}
 
 
